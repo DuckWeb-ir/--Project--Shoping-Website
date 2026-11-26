@@ -1,6 +1,6 @@
 @import "tailwindcss";
+@import url("/css/fonts");
 
-@import url("./../public/css/fonts");
 
 /* =========================
    Global Project Styles
@@ -14,7 +14,7 @@ html {
 }
 
 body {
-    @apply !font-IRANSansX min-h-dvh overflow-x-hidden;
+    @apply font-yekan-bakh min-h-dvh overflow-x-hidden;
 }
 
 /* =========================
@@ -26,7 +26,9 @@ body {
        Fonts
        ========================= */
 
-    --font-IRANSansX: "IRANSansX";
+
+    --font-iransans: "IRANSansX", sans-serif;
+    --font-yekan-bakh: "YekanBakh", sans-serif;
 
 
     /* =========================
@@ -48,7 +50,7 @@ body {
     /* =========================
        Shadows
        ========================= */
-        /* Soft Card Shadows */
+    /* Soft Card Shadows */
     --shadow-card-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
     --shadow-card-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
     --shadow-card-md: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -246,4 +248,3 @@ body {
 .language-dropdown {
     @apply absolute top-[110%] z-0 w-[150px] rounded-md border border-zinc-200 bg-white p-2 shadow-lg transition-all duration-300 *:flex *:w-full *:items-center *:justify-between *:gap-1.5 *:rounded-md *:px-4 *:py-2 *:text-sm *:font-normal *:transition-all *:duration-150 *:hover:bg-zinc-100;
 }
-
