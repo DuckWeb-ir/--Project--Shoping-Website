@@ -1,6 +1,6 @@
 import React from 'react'
 import products from '../../../../../../lib/products'
-import ProductCart from '../../../../../Common/Cards/ProductCard/MiniProductCart'
+import ProductCart from '../../../../../Common/Cards/ProductCard'
 
 function ProductGrid() {
 

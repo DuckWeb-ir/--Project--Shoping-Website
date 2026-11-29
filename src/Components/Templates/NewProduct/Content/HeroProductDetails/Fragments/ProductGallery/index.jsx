@@ -11,6 +11,10 @@ function ProductGallery() {
         <div>
             <MainProductImage image = {Image2} />
 
+            <Slider >
+
+            </Slider>
+
             <div className="flex gap-2 mt-5">
                 <div className="max-w-30 min-h-30 box-style cursor-pointer"></div>
                 <div className="max-w-30 min-h-30 box-style cursor-pointer"></div>

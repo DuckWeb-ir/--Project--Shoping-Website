@@ -1,8 +1,11 @@
 import React from 'react'
+import CommentsSection from '../../../../../Common/Comments/CommentsSection'
 
 function ProductComments() {
   return (
-    <div>ProductComments</div>
+    <div>
+        <CommentsSection/>
+    </div>
   )
 }
 

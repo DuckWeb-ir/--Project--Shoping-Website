@@ -14,7 +14,6 @@ const ProductPage = () => {
       <section className="col-span-6 space-y-10  *:p-5 *:border *:border-neutral-200  *:rounded-xl">
         <HeroDetails product={{}} />
         <Description />
-        <RelatedProducts />
         <ProductComments />
       </section>
       <Sidebar />

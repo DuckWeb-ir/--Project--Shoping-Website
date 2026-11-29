@@ -1,5 +1,6 @@
 
 import Breadcrumbs from '../Components/Common/Breadcrumbs'
+import SimilarProducts from '../Components/Templates/NewProduct/Content/SimilarProducts'
 import HeroProductDetails from '../Components/Templates/NewProduct/Content/HeroProductDetails'
 import ProductDetails from '../Components/Templates/NewProduct/Content/ProductDetails'
 import SellersList from '../Components/Templates/NewProduct/Content/SellersList'
@@ -10,7 +11,8 @@ function NewProductPage() {
         <div className="container space-y-10 mb-20">
             <HeroProductDetails />
             <SellersList />
-            
+            <SimilarProducts/>
+      
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
                 <div className="grid col-span-1 lg:col-span-9 ">
                 <ProductDetails />
@@ -19,6 +21,8 @@ function NewProductPage() {
                 <SideBar />
                 </div>
             </section>
+
+
 
         </div>
 

@@ -60,7 +60,7 @@ function ProductSpecifications() {
                                 {item.label}
                             </span>
 
-                            <span className="text-sm font-medium leading-6 text-gray-800">
+                            <span className="text-sm font-bold leading-6 text-gray-800">
                                 {item.value}
                             </span>
                         </div>
