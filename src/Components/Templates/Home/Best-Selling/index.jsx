@@ -8,7 +8,7 @@ import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/pagination';
 import { Watch } from "lucide-react";
-import Slider from "../../../Common/Cards/Slider";
+import Slider from "../../../Common/Slider";
 import ProductCart from "../../../Common/Cards/ProductCard";
 
 
