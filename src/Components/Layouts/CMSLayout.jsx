@@ -8,7 +8,8 @@ const CMSLayout = () => {
         <AuthProvider>
             <Toaster position="top-right" richColors toastOptions={{
                 style: {
-                    fontFamily: 'IRANSansX'
+                    fontFamily: "YekanBakh",
+                    fontWeight: 500,
                 }
             }} />
             <main id="application" className="flex gap-10 min-h-dvh bg-zinc-50">

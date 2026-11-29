@@ -69,7 +69,7 @@ function HeaderNav() {
                                         flex h-full items-center
                                         gap-1.5
                                         whitespace-nowrap
-                                        text-sm font-medium
+                                        text-sm font-bold
                                         transition-colors
 
                                         after:absolute

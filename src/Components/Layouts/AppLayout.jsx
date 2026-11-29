@@ -10,14 +10,15 @@ const AppLayout = () => {
         <AuthProvider>
             <Toaster position="top-right" richColors toastOptions={{
                 style: {
-                    fontFamily: 'IRANSansX'
+                    fontFamily: "YekanBakh",
+                    fontWeight: 500,
                 }
             }} />
             <Header />
             <Outlet />
             <Footer />
 
-            <DeveloperToolbar/>
+            <DeveloperToolbar />
         </AuthProvider>
     );
 };
