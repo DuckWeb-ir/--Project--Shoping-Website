@@ -38,7 +38,7 @@ const Breadcrumbs = () => {
 
         <li
           aria-current="page"
-          className="font-medium text-gray-900"
+          className="font-bold text-gray-900"
         >
           گوشی سامسونگ
         </li>
