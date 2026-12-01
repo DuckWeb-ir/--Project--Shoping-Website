@@ -74,87 +74,41 @@ function CategorySlider() {
         <div>
             <SectionTitle text='دسته بندی ها ' btn=' همه دسته بندی ها ' icon={<Boxes />} />
 
-            <div className="flex items-end gap-2.5 w-full h-48 mt-3.5 px-1.5 py-1.5 bg-white rounded-3xl shadow-card-md">
-                {categorise.map((category) => (
+            {/* wrapper */}
+            <div className="mt-3.5  lg:mt-15 bg-white rounded-3xl shadow-card-md over">
+                {/* scroll area */}
+                <div className="category-scroll flex items-end gap-2.5 px-1.5 pt-20 pb-3 overflow-x-auto snap-x lg:overflow-visible lg:pt-1.5 lg:pb-1.5">                    {categorise.map((category) => (
+                    // card
                     <div
                         key={category.id}
-                        className="
-                        group
-                        relative
-                        w-48
-                        h-1/2
-                        rounded-2xl
-                        bg-secondary-100
-                        cursor-pointer
-
-                        transition-transform
-                        duration-500
-                        ease-out
-
-                        hover:-translate-y-2
-                        hover:scale-[1.03]
-
-                        hover:shadow-lg
-                    "
+                        className="group relative shrink-0 snap-start w-36 h-28 sm:w-40 sm:h-32 lg:w-auto lg:flex-1 lg:min-w-34 rounded-2xl bg-secondary-100 cursor-pointer transition-transform duration-500 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-lg"
                     >
-                        {/* Images */}
+                        {/* images */}
                         <div className="absolute left-1/2 bottom-16 -translate-x-1/2">
-
-                            {/* Blue Image */}
                             <img
                                 src={category.imgBlue}
                                 alt={category.title}
-                                className="
-                                max-w-45
-                                max-h-32
-
-                                transition-all
-                                duration-500
-                                ease-out
-
-                                opacity-100
-                                scale-100
-
-                                group-hover:opacity-0
-                                group-hover:scale-110
-                            "
+                                className="max-w-28 max-h-24 sm:max-w-36 sm:max-h-28 xl:max-w-45 xl:max-h-32 transition-all duration-500 group-hover:opacity-0 group-hover:scale-110"
                             />
-
-                            {/* Normal Image */}
                             <img
                                 src={category.img}
                                 alt={category.title}
-                                className="
-                                absolute
-                                inset-0
-                                max-w-45
-                                max-h-32
-
-                                transition-all
-                                duration-500
-                                ease-out
-
-                                opacity-0
-                                scale-90
-
-                                group-hover:opacity-100
-                                group-hover:scale-110
-                            "
+                                className="absolute inset-0 size-full object-contain opacity-0 scale-90 transition-all duration-500 group-hover:opacity-100 group-hover:scale-110"
                             />
                         </div>
 
-                        {/* Content */}
-                        <div className="flex flex-col items-center justify-center gap-1 pt-5 h-full text-center ">
-                            <div className="text-lg font-bold">
+                        {/* text */}
+                        <div className="absolute bottom-0 inset-x-0 h-16 flex flex-col items-center justify-center gap-1 px-2 text-center">
+                            <div className="w-full truncate text-sm sm:text-base lg:text-lg font-bold">
                                 {category.title}
                             </div>
-
-                            <div className="text-xs">
+                            <div className="text-[11px] sm:text-xs line-clamp-2">
                                 {category.subtitle}
                             </div>
                         </div>
                     </div>
                 ))}
+                </div>
             </div>
         </div>
     );
