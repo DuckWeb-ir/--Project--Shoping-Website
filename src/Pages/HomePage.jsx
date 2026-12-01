@@ -4,6 +4,7 @@ import BestSelling from "../Components/Templates/Home/Best-Selling";
 import CategorySlider from "../Components/Templates/Home/CategorySlider";
 import HeroSection from "../Components/Templates/Home/Hero-Section";
 import LatestProducts from "../Components/Templates/Home/Latest-Products";
+import MiniBannerSection from "../Components/Templates/Home/MiniBannerSection";
 import NewsletterForm from "../Components/Templates/Home/NewsletterForm";
 import OfferProducts from "../Components/Templates/Home/Offer-Product";
 import SEOSection from "../Components/Templates/Home/SEO";
@@ -15,6 +16,8 @@ const HomePage = () => {
             <HeroSection />
             <BenefitsBar />
             <CategorySlider />
+            <BestSelling />
+            <MiniBannerSection />
             <BestSelling />
             <BestArticles />
             <NewsletterForm />
