@@ -5,7 +5,7 @@ import toPersianNumber from "../../../../utils/toPersianNumber";
 
 function ProductCart({ product }) {
     return (
-        <div className="group box-style w-full overflow-hidden ">
+        <div className="group box-style overflow-hidden w-65 sm:w-75">
 
             {/* Product Image */}
             <div className="flex h-52 items-center justify-center overflow-hidden">
@@ -67,7 +67,7 @@ function ProductCart({ product }) {
 
                     <div className="space-y-1 text-left">
                         <p className="text-xs text-secondary-400 line-through">
-                            {product.oldPrice.toLocaleString("fa-IR")} 
+                            {product.oldPrice.toLocaleString("fa-IR")}
                         </p>
 
                         <p className="text-base font-extrabold text-secondary-900">

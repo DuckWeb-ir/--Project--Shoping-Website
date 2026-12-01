@@ -7,6 +7,7 @@ import SectionTitle from '../Common/SectionTitle'
 import Maps from './Maps'
 
 import contactusImg from '../../../public/assets/static/contactus.png'
+import SectionHeader from '../Common/SectionHeader'
 
 function Contact() {
     return (
@@ -14,20 +15,11 @@ function Contact() {
 
 
             {/* Header */}
-            <div className="flex-ic flex-col-reverse md:flex-row gap-7.5 md:gap-10 justify-between w-full  p-5 md:p-10 bg-linear-to-br from-primary-50 via-primary-100 to-primary-200 rounded-2xl">
-                {/* Header content */}
-                <div className="flex-center flex-col gap-5 md:w-110">
-                    <h2 className='font-extrabold text-2xl md:text-4xl '>با ما در ارتباط باشید</h2>
-                    <div className="w-10 h-0.5 bg-primary-500"></div>
-                    <div className="text-center text-sm md:text-md">
-                        تیم پشتيبانى تكنولند هميشه آماده پاسخگویی به سوالات و اریه بهترين راه حل ها براى شماست.
-                    </div>
-                </div>
-                {/* img */}
-                <div className="flex-center max-w-65 md:max-w-85 ">
-                    <img src={contactusImg} alt="" className='w-full h-auto object-contain' />
-                </div>
-            </div>
+            <SectionHeader
+                title="با ما در ارتباط باشید"
+                description="تیم پشتيبانى تكنولند هميشه آماده پاسخگویی به سوالات و اریه بهترين راه حل ها براى شماست."
+                img={contactusImg}
+            />
 
             {/* Main  */}
 
@@ -35,7 +27,7 @@ function Contact() {
                 {/* راه های ارتباط غیر حضوری */}
                 <div className="flex flex-col lg:flex-row gap-5 xl:gap-10 mt-10 ">
                     {/* Message form */}
-                    <div className=" lg:w-[40%] rounded-2xl shadow-card-md p-7  xl:p-10 bg-white">
+                    <div className=" lg:w-[40%] box-style  p-7  xl:p-10 ">
                         {/* card header */}
                         <div className="flex-center flex-col gap-3">
                             <div className="flex-center gap-2">

@@ -1,4 +1,5 @@
 import BenefitsBar from "../Components/Common/BenefitsBar";
+import BestArticles from "../Components/Templates/Home/Best-Articles";
 import BestSelling from "../Components/Templates/Home/Best-Selling";
 import CategorySlider from "../Components/Templates/Home/CategorySlider";
 import HeroSection from "../Components/Templates/Home/Hero-Section";
@@ -12,8 +13,9 @@ const HomePage = () => {
         <div className="container mx-auto flex flex-col gap-7 mt-5">
             <HeroSection />
             <BenefitsBar />
-            <CategorySlider/>
+            <CategorySlider />
             <BestSelling />
+            <BestArticles />
             <LatestProducts />
             <OfferProducts />
             <SEOSection />

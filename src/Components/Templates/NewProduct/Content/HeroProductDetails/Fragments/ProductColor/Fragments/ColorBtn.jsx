@@ -8,6 +8,7 @@ function ColorBtn({ color, colorName, isActive, onClick }) {
                     ? "border-primary-500"
                     : "border-secondary-300"
                 }`}
+
             onClick={onClick}
         >
             <div

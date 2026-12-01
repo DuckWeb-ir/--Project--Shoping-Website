@@ -51,7 +51,7 @@ function SellersList() {
                     {/* Price */}
                     <div className="min-w-0 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-medium text-gray-400 line-through">
+                            <span className="text-xs   text-gray-400 line-through">
                                 ۹۶,۰۰۰,۰۰۰ تومان
                             </span>
 
@@ -116,7 +116,7 @@ function SellersList() {
                     {/* Price */}
                     <div className="min-w-0 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-medium text-gray-400 line-through">
+                            <span className="text-xs   text-gray-400 line-through">
                                 ۹۶,۰۰۰,۰۰۰ تومان
                             </span>
 
