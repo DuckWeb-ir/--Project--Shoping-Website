@@ -1,47 +1,41 @@
-import { HiMagnifyingGlass } from "react-icons/hi2";
-import { Link, useNavigate } from "react-router";
+import React from 'react'
+import ErrorPageLayout from '../Components/Layouts/ErrorPageLayout'
+import Button from '../Components/Ui/‌Btn'
+import { CornerUpRight, Home } from 'lucide-react'
+import { useNavigate } from 'react-router';
 
-const NotFound = () => {
+function NotFound() {
+
     const navigate = useNavigate();
 
+
     return (
-        <main className="flex min-h-dvh items-center justify-center bg-slate-50 px-6">
-            <div className="max-w-xl text-center">
-                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-amber-100">
-                    <HiMagnifyingGlass className="h-14 w-14 text-amber-600" />
-                </div>
+        <ErrorPageLayout
+            title=" صفحه مورد نظر "
+            highlight="پیدا نشد !"
+            description="صفحه‌ای که به دنبال آن هستید وجود ندارد یا ممکن است حذف شده باشد، آدرس آن تغییر کرده باشد یا لینک را اشتباه وارد کرده باشید."
+            imgSrc="assets/static/Error/404.png"
+        >
+            <Button
+                to="/"
+                variant="dark"
+                icon={<Home />}
+                size="responsive"
+            >
+                بازگشت به صفحه اصلی
 
-                <h1 className="mt-6 text-7xl font-extrabold tracking-tight text-slate-900">
-                    ۴۰۴
-                </h1>
+            </Button>
+            <Button
+                onClick={() => navigate(-1)}
+                variant="outline"
+                icon={<CornerUpRight />}
+                size="responsive"
 
-                <h2 className="mt-3 text-3xl font-bold text-slate-800">
-                    صفحه پیدا نشد
-                </h2>
+            >
+                بازگشت
+            </Button>
+        </ErrorPageLayout>
+    )
+}
 
-                <p className="mt-4 leading-8 text-slate-500">
-                    صفحه‌ای که به دنبال آن هستید وجود ندارد یا ممکن است حذف شده باشد، آدرس
-                    آن تغییر کرده باشد یا لینک را اشتباه وارد کرده باشید.
-                </p>
-
-                <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-                    <Link
-                        to="/"
-                        className="rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition-all duration-200 hover:bg-blue-700 hover:shadow-lg"
-                    >
-                        بازگشت به صفحه اصلی
-                    </Link>
-
-                    <button
-                        onClick={() => navigate(-1)}
-                        className="rounded-xl border border-slate-300 bg-white px-6 py-3 font-medium text-slate-700 transition-all duration-200 hover:bg-slate-100"
-                    >
-                        بازگشت
-                    </button>
-                </div>
-            </div>
-        </main>
-    );
-};
-
-export default NotFound;
+export default NotFound
