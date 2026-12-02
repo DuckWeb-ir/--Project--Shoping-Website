@@ -49,6 +49,11 @@ const buttonSizes = {
         px-4.5
         text-md
     `,
+    // responsive: grows with the screen
+    responsive:
+        "h-9 gap-2 rounded-lg px-3.5 text-sm [&_svg]:size-4.5 " +
+        "lg:h-10 lg:px-4 lg:[&_svg]:size-5 " +
+        "xl:h-12 xl:gap-2.5 xl:px-4.5 xl:text-base xl:[&_svg]:size-5.5",
 };
 
 const iconSizes = {

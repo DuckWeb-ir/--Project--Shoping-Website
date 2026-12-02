@@ -1,34 +1,34 @@
 import React from 'react'
 import { TruckElectric, Award, ShieldCheck, Lock, Headset } from "lucide-react";
+const features = [
+    {
+        icon: Headset,
+        title: "پشتیبانی تخصصی",
+        description: "پاسخگویی 24 ساعته"
+    },
+    {
+        icon: TruckElectric,
+        title: "ارسال سریع",
+        description: "ارسال سریع به سراسر ایران"
+    },
+    {
+        icon: Award,
+        title: "اصالت کالا",
+        description: "ضمانت اصالت و کیفیت"
+    },
+    {
+        icon: Lock,
+        title: "پرداخت امن",
+        description: "درگاه پرداخت مطمئن"
+    },
+    {
+        icon: ShieldCheck,
+        title: "گارانتی معتبر",
+        description: "18 ماه گارانتی معتبر"
+    },
+];
 function BenefitsBar() {
 
-    const features = [
-        {
-            icon: Headset,
-            title: "پشتیبانی تخصصی",
-            description: "پاسخگویی 24 ساعته"
-        },
-        {
-            icon: TruckElectric,
-            title: "ارسال سریع",
-            description: "ارسال سریع به سراسر ایران"
-        },
-        {
-            icon: Award,
-            title: "اصالت کالا",
-            description: "ضمانت اصالت و کیفیت"
-        },
-        {
-            icon: Lock,
-            title: "پرداخت امن",
-            description: "درگاه پرداخت مطمئن"
-        },
-        {
-            icon: ShieldCheck,
-            title: "گارانتی معتبر",
-            description: "18 ماه گارانتی معتبر"
-        },
-    ];
 
     return (
         <div className='flex items-center gap-1.5 w-full bg-white rounded-2xl h-25 divide-x divide-primary-300 shadow-card-md '>
@@ -40,7 +40,7 @@ function BenefitsBar() {
                     <div className="flex items-center justify-center gap-4 w-full">
                         <Icon
                             className="size-11 text-primary-500"
-                            strokeWidth={1.3}
+                            strokeWidth={1.5}
                         />
 
                         <div className="flex flex-col gap-1">

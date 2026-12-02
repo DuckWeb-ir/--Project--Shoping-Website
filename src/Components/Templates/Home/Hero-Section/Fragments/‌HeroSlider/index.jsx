@@ -13,56 +13,35 @@ import { Autoplay, EffectFade, Pagination, Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 const HeroSlider = () => {
+    const banners = [banner1, banner2, banner3, banner4, banner5, banner6];
 
-  const banners = [
-    banner1,
-    banner2,
-    banner3,
-    banner4,
-    banner5,
-    banner6,
-  ];
-
-  return (
-    <section className=" m-auto  h-150  rounded-2xl overflow-hidden">
-
-      <Swiper
-        loop={true}
-        effect="fade"
-        fadeEffect={{
-          crossFade: true,
-        }}
-        autoplay={{
-          delay: 2500,
-          disableOnInteraction: false,
-        }}
-        navigation={true}
-        pagination={{
-          dynamicBullets: true,
-        }}
-        modules={[
-          Pagination,
-          Autoplay,
-          EffectFade,
-          Navigation,
-        ]}
-        className="mySwiper h-full"
-      >
-
-        {banners.map((banner, index) => (
-          <SwiperSlide key={index}>
-            <img
-              src={banner}
-              alt={`banner-${index + 1}`}
-              className="w-full h-full object-cover"
-            />
-          </SwiperSlide>
-        ))}
-
-      </Swiper>
-
-    </section>
-  );
+    return (
+        <section className="h-full w-full">
+            <Swiper
+                loop={true}
+                effect="fade"
+                fadeEffect={{ crossFade: true }}
+                autoplay={{
+                    delay: 2500,
+                    disableOnInteraction: false,
+                }}
+                navigation={true}
+                pagination={{ dynamicBullets: true }}
+                modules={[Pagination, Autoplay, EffectFade, Navigation]}
+                className="mySwiper h-full"
+            >
+                {banners.map((banner, index) => (
+                    <SwiperSlide key={index}>
+                        <img
+                            src={banner}
+                            alt={`banner-${index + 1}`}
+                            className="h-full w-full object-cover object-left"
+                        />
+                    </SwiperSlide>
+                ))}
+            </Swiper>
+        </section>
+    );
 };
 
 export default HeroSlider;
