@@ -1,7 +1,7 @@
 import { ChevronLeft, Radar } from "lucide-react";
 import Button from "../Ui/‌Btn";
 
-const SectionTitle = ({ text, description, btn = false, btnText = 'مشاهده همه ', icon = <Radar /> }) => {
+const SectionTitle = ({ text, description, btn = false, btnText = 'مشاهده همه ', icon = <Radar />, children }) => {
 
     return (
         <div className="flex items-center justify-between group mb-1">
@@ -12,7 +12,10 @@ const SectionTitle = ({ text, description, btn = false, btnText = 'مشاهده 
                     <div className="text-primary-500 transition-transform group-hover:scale-110">
                         {icon}
                     </div>
-                    <h2 className="text-xl font-extrabold">{text}</h2>
+                    <div className="flex flex-center gap-2">
+                        <h2 className="text-xl font-extrabold">{text}</h2>
+                        <h1>{children}</h1>
+                    </div>
 
                 </div>
 

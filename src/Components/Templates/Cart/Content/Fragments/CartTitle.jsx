@@ -1,16 +1,21 @@
 import React from 'react'
+import SectionTitle from '../../../../Common/SectionTitle'
+import { ShoppingCart } from 'lucide-react'
 
-const CartTitle = ({productsLength = 0}) => {
-  return (
-    <div className='flex-ic gap-2'>
-        <p className='text-lg font-bold text-slate-700'>
-            <strong> سبد خرید شما</strong>
-        </p>
-        <p className='text-slate-600 '>
-            {` ${productsLength.toLocaleString('fa-IR')} محصول `}
-        </p>
-    </div>
-  )
+const CartTitle = ({ productsLength = 0 }) => {
+    return (
+
+        <SectionTitle
+            text="سبد خرید شما"
+            icon={<ShoppingCart strokeWidth={2.5} />}
+
+        >
+            <p className='text-slate-600 '>
+                {` ${productsLength.toLocaleString('fa-IR')} محصول `}
+            </p>
+        </SectionTitle>
+
+    )
 }
 
 export default CartTitle
