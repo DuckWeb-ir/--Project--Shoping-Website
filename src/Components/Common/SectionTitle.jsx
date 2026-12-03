@@ -6,7 +6,7 @@ const SectionTitle = ({ text, description, btn = false, btnText = 'مشاهده 
     return (
         <div className="flex items-center justify-between group mb-1">
             {/* Title */}
-            <div className="flex flex-col gap-3 ">
+            <div className="flex flex-col  ">
                 <div className="flex gap-2">
 
                     <div className="text-primary-500 transition-transform group-hover:scale-110">

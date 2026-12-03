@@ -1,6 +1,7 @@
 
 import { Star, Zap } from "lucide-react";
 import toPersianNumber from "../../../../utils/toPersianNumber";
+import Price from "../../../Ui/Price";
 
 
 function ProductCart({ product }) {
@@ -56,33 +57,13 @@ function ProductCart({ product }) {
                 </div>
 
                 {/* Price */}
-                <div className="flex items-end justify-between gap-2 pt-2">
-                    {/* Discount */}
-                    <div className="flex items-center gap-2 rounded-xl border text-primary-600 px-2 py-1 ">
-                        <span className=" font-bold pt-1">
-                            {toPersianNumber(product.discount)}٪
-                        </span>
-                        <Zap size={17} fill="currentColor" />
-                    </div>
-
-                    <div className="space-y-1 text-left">
-                        <p className="text-xs text-secondary-400 line-through">
-                            {product.oldPrice.toLocaleString("fa-IR")}
-                        </p>
-
-                        <p className="text-base font-extrabold text-secondary-900">
-                            {product.price.toLocaleString("fa-IR")}
-                            <span className="mr-1 text-xs font-normal text-secondary-500">
-                                تومان
-                            </span>
-                        </p>
-                    </div>
-
-
-                </div>
+                <Price product={product} size="md" />
             </div>
         </div>
     );
 }
+
+
+
 
 export default ProductCart;

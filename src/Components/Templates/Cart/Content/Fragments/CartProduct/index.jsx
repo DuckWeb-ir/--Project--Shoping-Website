@@ -5,13 +5,15 @@ import Entity from "./Elements/Entity";
 import img from "../../../../../../../public/assets/static/ProductGalleryImage/2.webp"
 import { Minus, Palette, Plus, ShieldCheck, ShoppingBag } from "lucide-react";
 import { formatPrice } from "../../../../../../lib/helper/price";
+import Price from "../../../../../Ui/Price";
+import products from "../../../../../../lib/products";
 
 const CartProduct = () => {
     const [count, setCount] = useState(1);
 
     return (
         // card
-        <div className="flex flex-col md:flex-row gap-4 lg:gap-5 box-style p-4 sm:p-6 lg:p-8">
+        <div className="flex flex-col md:flex-row gap-4 lg:gap-5 box-style p-6 lg:p-8">
             {/* image */}
             <div className="w-full max-w-72 mx-auto aspect-square md:mx-0 md:max-w-none md:aspect-auto md:size-40 lg:size-52 xl:size-60 shrink-0 rounded-xl overflow-hidden">
                 <img src={img} alt="" className="size-full object-cover" />
@@ -52,28 +54,9 @@ const CartProduct = () => {
             </div>
 
             {/* price and quantity */}
-            <div className="flex flex-row md:flex-col items-center md:items-stretch justify-between gap-4 pt-4 md:pt-0 border-t border-secondary-100 md:border-t-0 md:py-3 xl:py-6">
+            <div className="flex flex-row-reverse  md:flex-col items-center md:items-stretch justify-between gap-4 pt-4 md:pt-0 border-t border-secondary-100 md:border-t-0 md:py-3 xl:py-6">
                 {/* price */}
-                <div className="space-y-2 lg:space-y-3">
-                    <div className="flex items-center justify-between gap-2 lg:gap-3">
-                        <span className="text-xs lg:text-sm text-gray-400 line-through decoration-gray-400">
-                            ۹۶,۰۰۰,۰۰۰ تومان
-                        </span>
-                        <span className="rounded-lg bg-red-50 px-2 py-1 lg:px-3 lg:py-1.5 text-xs font-bold text-red-600">
-                            ۲٪ تخفیف
-                        </span>
-                    </div>
-
-                    <div className="flex items-baseline justify-end gap-2">
-                        <strong className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-gray-900">
-                            ۸۶,۵۰۰,۰۰۰
-                        </strong>
-                        <span className="text-xs lg:text-sm font-medium text-gray-500">
-                            تومان
-                        </span>
-                    </div>
-                </div>
-
+                <Price product={products[0]} size="responsive" />
                 {/* quantity */}
                 <div className="flex flex-col items-start gap-2">
                     <span className="hidden md:block text-sm font-medium text-gray-500">

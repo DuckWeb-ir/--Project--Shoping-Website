@@ -1,6 +1,8 @@
 import { ChevronLeft, Heart, MemoryStick, MessagesSquare, Palette, Scale, Share2, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Truck } from 'lucide-react'
 import React from 'react'
 import Button from '../../../Ui/‌Btn'
+import Price from '../../../Ui/Price'
+import products from '../../../../lib/products'
 
 function SideBar() {
     return (
@@ -53,26 +55,7 @@ function SideBar() {
 
 
             {/* price */}
-            <div className="flex flex-col items-end  gap-2 ">
-
-                <div className="flex gap-2 items-end leading-none">
-                    {/* Old price */}
-                    <div className="relative mb-1 text-sm font-medium text-gray-400">
-                        <span className="line-through">
-                            ۹۶,۰۰۰,۰۰۰ تومان
-                        </span>
-                    </div>
-                    {/* Discount badge */}
-                    <div className="rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white shadow-sm">
-                        ۲٪ تخفیف
-                    </div>
-
-                </div>
-                {/* New price */}
-                <div className="text-2xl font-extrabold tracking-tight text-gray-900">
-                    ۸۶,۵۰۰,۰۰۰ تومان
-                </div>
-            </div>
+            <Price product={products[0]} size="lg" />
 
             {/*add to cart btn */}
 
