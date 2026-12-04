@@ -1,5 +1,5 @@
 import React from 'react'
-import Button from '../../../../../Ui/‌Btn'
+import Button from '../../../../../Ui/Btn'
 
 function ProductTabs({ tabs, activeTab, setActiveTab }) {
     return (
@@ -8,8 +8,8 @@ function ProductTabs({ tabs, activeTab, setActiveTab }) {
                 {tabs.map((tab) => (
                     <Button
                         icon={tab.icon}
-                        variant={activeTab == tab.id ? 'primary':'secondary'}
-                        onClick={()=> setActiveTab(tab.id)}
+                        variant={activeTab == tab.id ? 'primary' : 'secondary'}
+                        onClick={() => setActiveTab(tab.id)}
                     >
                         {tab.label}
                     </Button>

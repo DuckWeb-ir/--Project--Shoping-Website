@@ -1,7 +1,7 @@
 
 import { CircleArrowLeft } from 'lucide-react'
 import React from 'react'
-import Button from '../../../../../../Ui/‌Btn'
+import Button from '../../../../../../Ui/Btn'
 
 function ProductSpecifications() {
     const specifications = [
@@ -42,8 +42,8 @@ function ProductSpecifications() {
                     iconHover='translate'
                     size='md'
                 >
-                    
-مشاهده همه ویژگی‌ها
+
+                    مشاهده همه ویژگی‌ها
 
                 </Button>
 

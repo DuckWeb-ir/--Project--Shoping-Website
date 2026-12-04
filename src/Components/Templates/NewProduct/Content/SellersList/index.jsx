@@ -1,7 +1,7 @@
 import React from 'react'
 import SectionTitle from '../../../../Common/SectionTitle'
 import { ShieldCheck, ShoppingBag, ShoppingCart, TruckElectric } from 'lucide-react'
-import Button from '../../../../Ui/‌Btn'
+import Button from '../../../../Ui/Btn'
 
 function SellersList() {
     return (

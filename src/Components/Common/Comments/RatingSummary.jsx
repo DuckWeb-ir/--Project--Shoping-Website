@@ -1,6 +1,6 @@
 import React from 'react'
 import RatingStars from './Fragments/RatingStars'
-import Button from '../../Ui/‌Btn'
+import Button from '../../Ui/Btn'
 import { MessageSquarePlus } from 'lucide-react'
 
 function RatingSummary() {

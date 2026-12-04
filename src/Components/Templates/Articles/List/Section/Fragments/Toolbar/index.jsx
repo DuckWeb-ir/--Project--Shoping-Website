@@ -1,9 +1,9 @@
 import { ArrowDownWideNarrow, ChevronDown, Search } from 'lucide-react'
 import React from 'react'
+import InputUi from '../../../../../../Ui/Input'
 
-import InputUi from '../../../../../Ui/Input'
 
-function ArticleToolbar() {
+function Toolbar() {
     return (
         <div>
             <div className="flex  flex-wrap justify-between items-center gap-2 box-style py-2.5 ">
@@ -64,4 +64,4 @@ function ArticleToolbar() {
     )
 }
 
-export default ArticleToolbar
+export default Toolbar

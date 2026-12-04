@@ -1,6 +1,6 @@
 import { Boxes, Feather } from 'lucide-react'
 import React, { useState } from 'react'
-import Button from '../../../../Ui/‌Btn';
+import Button from '../../../../../Ui/Btn';
 
 const articleCategories = [
     { id: 1, title: "همه مقالات", slug: "all" },
@@ -15,7 +15,7 @@ const articleCategories = [
     { id: 10, title: "هوش مصنوعی", slug: "artificial-intelligence" },
 ];
 
-function ArticleCategory(onCategoryChange) {
+function CategoryList(onCategoryChange) {
 
 
     const [activeArticle, setActiveArticle] = useState('all')
@@ -53,4 +53,4 @@ function ArticleCategory(onCategoryChange) {
     )
 }
 
-export default ArticleCategory
+export default CategoryList

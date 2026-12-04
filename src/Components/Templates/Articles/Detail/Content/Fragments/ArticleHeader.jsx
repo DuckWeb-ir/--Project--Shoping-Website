@@ -1,9 +1,9 @@
 import React from 'react'
-import Button from '../../../../Ui/‌Btn'
+import Button from '../../../../../Ui/Btn'
 import { Heart, MessageCircle, Share2 } from 'lucide-react'
-import BlogActions from './BlogActions'
+import ArticleActions from './ArticleActions'
 
-function BlogHeader({ src, name, date }) {
+function ArticleHeader({ src, name, date }) {
     return (
         <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Author */}
@@ -18,9 +18,9 @@ function BlogHeader({ src, name, date }) {
             </div>
 
             {/* Actions */}
-            <BlogActions title={"hpln"} likes={24} comments={8} />
+            <ArticleActions title={"hpln"} likes={24} comments={8} />
         </div>
     )
 }
 
-export default BlogHeader
+export default ArticleHeader

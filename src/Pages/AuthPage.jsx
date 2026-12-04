@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { useAuth } from "../Hooks/useAuth";
 import { MessageCircleCheck, Phone, SendHorizontal, ShieldCheck } from "lucide-react";
-import Button from "../Components/Ui/‌Btn";
+import Button from "../Components/Ui/Btn";
 import Input from "../Components/Ui/Input";
 
 const LoginPage = () => {
@@ -87,9 +87,9 @@ const LoginPage = () => {
                             </p>
 
                             {/* otp Input */}
-       
+
                             <Input
-                                 value={otp}
+                                value={otp}
                                 onChange={(e) => handleOtpChange(e.target.value)}
 
                                 name="otp"

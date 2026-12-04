@@ -2,7 +2,7 @@ import React from 'react'
 import { ShoppingBag, ArrowRight, ShoppingCart } from 'lucide-react'
 import { useNavigate } from 'react-router';
 import ErrorPageLayout from '../../../Layouts/ErrorPageLayout';
-import Button from '../../../Ui/‌Btn';
+import Button from '../../../Ui/Btn';
 
 function EmptyCart() {
 

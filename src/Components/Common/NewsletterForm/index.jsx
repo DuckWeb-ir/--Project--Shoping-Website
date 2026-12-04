@@ -1,7 +1,7 @@
 import React from 'react'
 import { Mail, Send } from 'lucide-react'
 import clsx from 'clsx'
-import Button from '../../Ui/‌Btn'
+import Button from '../../Ui/Btn'
 import InputUi from '../../Ui/Input'
 
 

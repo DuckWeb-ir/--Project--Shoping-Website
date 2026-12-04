@@ -1,6 +1,6 @@
 import { ChevronLeft, Heart, MemoryStick, MessagesSquare, Palette, Scale, Share2, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Truck } from 'lucide-react'
 import React from 'react'
-import Button from '../../../Ui/‌Btn'
+import Button from '../../../Ui/Btn'
 import Price from '../../../Ui/Price'
 import products from '../../../../lib/products'
 

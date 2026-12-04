@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import Button from '../../../../Ui/‌Btn'
+import Button from '../../../../../Ui/Btn'
 import { Heart, MessageCircle, Share2 } from 'lucide-react'
 
-function BlogActions({
+function ArticleActions({
     title,
     url,
     likes = 0,
@@ -88,4 +88,4 @@ function BlogActions({
     )
 }
 
-export default BlogActions
+export default ArticleActions

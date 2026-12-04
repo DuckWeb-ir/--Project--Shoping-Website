@@ -2,7 +2,7 @@ import { ChevronLeft, Clock, GlobeCheck, Map, MapPin, MapPinned, MessageCircleOf
 import React from 'react'
 import Input from '../Ui/Input'
 import Textarea from '../Ui/Textarea'
-import Button from '../Ui/‌Btn'
+import Button from '../Ui/Btn'
 import SectionTitle from '../Common/SectionTitle'
 import Maps from './Maps'
 

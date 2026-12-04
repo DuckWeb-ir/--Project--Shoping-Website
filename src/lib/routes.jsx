@@ -1,7 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createBrowserRouter, redirect } from "react-router-dom";
 import AboutUSPage from "../Pages/AboutUS.jsx";
-import BlogPage from "../Pages/Blog.jsx";
+import Article from "../Pages/Article.jsx";
+import Articles from "../Pages/Articles.jsx";
 import CartPage from "../Pages/Cart.jsx";
 import ContactUSPage from "../Pages/ContactUS.jsx";
 import HomePage from "../Pages/HomePage.jsx";
@@ -23,7 +24,7 @@ import ModeratorCategories from "../Pages/Dashboard/moderator/Categories/page.js
 import ModeratorUsers from "../Pages/Dashboard/moderator/Users/page.jsx";
 import NewProductPage from "../Pages/NewProductPage.jsx";
 import Shop from "../Pages/Shop.jsx";
-import ArticlesList from "../Pages/ArticlesList.jsx";
+
 
 const router = createBrowserRouter([
     {
@@ -36,15 +37,16 @@ const router = createBrowserRouter([
 
             { path: "contact-us", element: <ContactUSPage /> },
             { path: "contact", element: <Contact /> },
-            
+
             { path: "shop", element: <Shop /> },
-            
-            { path: "articles", element: <ArticlesList /> },
+
+            { path: "articles", element: <Articles /> },
+            { path: "/articles/:articleID", element: <Article /> },
 
             { path: "cart", element: <CartPage /> },
             { path: "product/:productID", element: <ProductPage /> },
-            { path: "newProduct/:productID", element: <NewProductPage /> },
-            { path: "blog/:blogID", element: <BlogPage /> },
+            { path: "newProduct/:productID", element: <NewProductPage /> }
+            ,
 
             { path: "forbidden", element: <Forbidden /> },
             { path: '*', element: <NotFound /> },

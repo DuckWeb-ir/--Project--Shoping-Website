@@ -2,7 +2,7 @@ import React, { useContext } from 'react'
 import logo from './../../../../../../public/assets/static/Logo.png'
 import logoType from '../../../../../../public/assets/static/logoType1.png'
 import { Link, Loader, LogIn, Search, ShoppingCart, UserRound } from 'lucide-react'
-import Button from '../../../../Ui/‌Btn'
+import Button from '../../../../Ui/Btn'
 import AuthContext from '../../../../../context/authContext'
 
 function HeaderTop() {

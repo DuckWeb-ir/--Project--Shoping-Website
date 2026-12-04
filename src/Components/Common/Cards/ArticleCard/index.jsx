@@ -1,6 +1,6 @@
 import React from 'react'
 import { CalendarDays, Clock, Eye, Feather, MousePointer2, User } from 'lucide-react'
-import Button from '../../../Ui/‌Btn'
+import Button from '../../../Ui/Btn'
 
 function ArticleCard({ article }) {
     return (

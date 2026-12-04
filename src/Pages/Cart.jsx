@@ -4,7 +4,7 @@ import CartProduct from "../Components/Templates/Cart/Content/Fragments/CartProd
 import CartTitle from "../Components/Templates/Cart/Content/Fragments/CartTitle";
 import EmptyCart from "../Components/Templates/Cart/EmptyBasket";
 import BestSelling from "../Components/Templates/Home/Best-Selling";
-import Button from "../Components/Ui/‌Btn";
+import Button from "../Components/Ui/Btn";
 
 const CartPage = () => {
     const cartLength = 2;

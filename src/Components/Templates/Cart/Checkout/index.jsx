@@ -1,5 +1,5 @@
 import React from "react";
-import Button from "../../../Ui/‌Btn";
+import Button from "../../../Ui/Btn";
 import { PackageCheck, Scroll } from "lucide-react";
 import { formatPrice } from "../../../../lib/helper/price";
 import SectionTitle from "../../../Common/SectionTitle";
@@ -8,7 +8,7 @@ const Checkout = () => {
     return (
         <div className="box-style col-span-3 space-y-4 sticky top-4 max-h-max">
 
-            <SectionTitle text={"صورتحساب"} icon={<Scroll />}/>
+            <SectionTitle text={"صورتحساب"} icon={<Scroll />} />
             <div className="p-5 mt-5 border *:flex-between *:grow rounded-lg box-style space-y-4">
                 <div>
                     <p className="font-bold text-slate-600 text-sm">قیمت محصولات</p>

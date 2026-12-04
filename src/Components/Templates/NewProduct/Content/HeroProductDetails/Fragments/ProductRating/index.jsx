@@ -1,6 +1,6 @@
 import { CircleArrowLeft, MessageSquareText, MessagesSquare, Star } from 'lucide-react'
 import React from 'react'
-import Button from '../../../../../../Ui/‌Btn'
+import Button from '../../../../../../Ui/Btn'
 
 function ProductRating() {
     return (
@@ -13,12 +13,12 @@ function ProductRating() {
                 </div>
             </div>
             <Button
-            icon={<CircleArrowLeft/>}
-            iconPosition='left'
-            iconHover='translate'
-            size='md'
+                icon={<CircleArrowLeft />}
+                iconPosition='left'
+                iconHover='translate'
+                size='md'
             >
-                <MessagesSquare  size={20} />
+                <MessagesSquare size={20} />
                 مشاهده نظرات
             </Button>
 

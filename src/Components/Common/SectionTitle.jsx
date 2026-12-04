@@ -1,5 +1,5 @@
 import { ChevronLeft, Radar } from "lucide-react";
-import Button from "../Ui/‌Btn";
+import Button from "../Ui/Btn";
 
 const SectionTitle = ({ text, description, btn = false, btnText = 'مشاهده همه ', icon = <Radar />, children }) => {
 

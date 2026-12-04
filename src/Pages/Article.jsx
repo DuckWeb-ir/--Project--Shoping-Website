@@ -1,14 +1,14 @@
 import React from "react";
 import { useParams } from "react-router";
-import BlogBanner from "../Components/Templates/Blog/Banner";
-import Content from "../Components/Templates/Blog/Content";
+import BlogBanner from "../Components/Templates/Articles/Detail/Banner";
+import Content from "../Components/Templates/Articles/Detail/Content";
 import { LONG_TEXT } from "../lib/constants";
-import RelatedBlogs from "../Components/Templates/Blog/RelatedBlogs";
+import RelatedBlogs from "../Components/Templates/Articles/Detail/RelatedArticles";
 import CommentsSection from "../Components/Common/Comments/CommentsSection";
 import Breadcrumbs from "../Components/Common/Breadcrumbs";
-import BlogHeader from "../Components/Templates/Blog/Content/Fragments/BlogHeader";
+import BlogHeader from "../Components/Templates/Articles/Detail/Content/Fragments/ArticleHeader";
 import NewsletterForm from "../Components/Common/NewsletterForm";
-import ArticleSideBar from "../Components/Templates/ArticlesList/ArticleSideBar";
+import Sidebar from "../Components/Templates/Articles/List/Sidebar";
 
 const BlogPage = () => {
     const { blogID } = useParams();
@@ -40,7 +40,7 @@ const BlogPage = () => {
             </div>
             <div id="sidebar" className=" col-span-1 xl:col-span-3 ">
                 <div className="">
-                    <ArticleSideBar />
+                    <Sidebar />
                     <NewsletterForm sidebar="true" />
                 </div>
             </div>

@@ -5,7 +5,7 @@ import {
     ArrowLeft,
     Download,
 } from "lucide-react";
-import Button from "../Components/Ui/‌Btn";
+import Button from "../Components/Ui/Btn";
 
 const variants = [
     {

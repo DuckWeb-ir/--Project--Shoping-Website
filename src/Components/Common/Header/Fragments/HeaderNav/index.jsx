@@ -1,7 +1,7 @@
 import { Boxes, Home, Info, Layers, Package, Percent, Phone, ShoppingBag, BookText } from 'lucide-react'
 import React from 'react'
 import { NavLink } from 'react-router';
-import Button from '../../../../Ui/‌Btn';
+import Button from '../../../../Ui/Btn';
 
 function HeaderNav() {
     const navLinks = [
@@ -50,7 +50,7 @@ function HeaderNav() {
                             دسته‌بندی کالاها
 
                         </Button >
-                        
+
 
                         {/* Divider */}
                         <div className="mx-5 h-6 w-px bg-gray-200" />
