@@ -1,13 +1,11 @@
-import RelatedBlogCard from "./RelatedBlogCard";
+import BestArticles from "../../Home/Best-Articles";
 
 const RelatedBlogs = () => {
-  return (
-    <div className="grid grid-cols-2 gap-5">
-      {Array.from({ length: 4 }).map((article, index) => (
-        <RelatedBlogCard />
-      ))}
-    </div>
-  );
+    return (
+        <div className="">
+            <BestArticles />
+        </div>
+    );
 };
 
 export default RelatedBlogs;
