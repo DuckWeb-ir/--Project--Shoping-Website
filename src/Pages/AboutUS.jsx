@@ -2,23 +2,36 @@ import React from "react";
 import SectionTitle from "../Components/Common/SectionTitle";
 import { LOREM_TEXT } from "../lib/constants.js";
 import Accordion from "../Components/Common/Accordion";
-import aboutUsData from "../Components/Templates/AboutUS/settings/data";
 import { Link } from "react-router";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import { MessageCircleQuestionMark, Phone } from "lucide-react";
+import faqData from "../lib/faqData.js";
+import Header from "../Components/Templates/AboutUS/Header/index.jsx";
+import Button from "../Components/Ui/Btn.jsx";
 
 const AboutUSPage = () => {
     return (
-        <main id="about-us" className="container my-10">
-            <SectionTitle text="ما کی هستیم؟" description={LOREM_TEXT} />
-            <div className="w-full mt-10 gap-10 grid grid-cols-2">
-                <Accordion options={aboutUsData} />
+        <main id="about-us" className="container my-10  ">
+            {/* Header */}
+            <Header />
+            <div className="w-full mt-10 flex flex-col-reverse lg:flex-row gap-10 justify-between items-center">
+                {/* FAQ Section */}
+                <div className="">
+                    <Accordion
+                        options={faqData}
+                        title={"سوالات متداول برای کاربران"}
+                        titleIcon={<MessageCircleQuestionMark
+                        />}
+                    />
+                </div>
                 <div>
-                    <img src="/assets/static/about-us.png" />
+                    <img src="assets\static\QaA.png" />
                 </div>
             </div>
-            <div className="my-14">
+            {/* Contact Section */}
+            <div className="mb-4 mt-10">
                 <SectionTitle text="پاسخ خود را پیدا نکردید؟" />
-                <p>
+                <p className="mb-4">
                     شما می‌توانید
                     <Link
                         className="inline-block px-1 font-bold underline text-blue-500"
@@ -29,13 +42,14 @@ const AboutUSPage = () => {
                     با ما تماس بگیرید و سوال خود را از تیم فنی شاپینو بپرسید !
                 </p>
 
-                <Link
+                <Button
                     to={"/contact-us"}
-                    className="flex-ic text-sm mt-4 max-w-max gap-2 px-4 py-2.5 rounded-md bg-blue-500 text-white"
+                    variant="dark"
+                    icon={<Phone />}
                 >
-                    <FaExternalLinkAlt />
-                    <span>تماس با ما</span>
-                </Link>
+
+                    <span>صفحه تماس با ما </span>
+                </Button>
             </div>
         </main>
     );
