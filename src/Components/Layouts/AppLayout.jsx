@@ -4,6 +4,7 @@ import Header from "../Common/Header";
 import { Toaster } from "sonner";
 import { AuthProvider } from "../../context/AuthProvider";
 import DeveloperToolbar from "./DeveloperToolbar";
+import NavigationBar from "../Common/NavigationBar";
 
 const AppLayout = () => {
     return (
@@ -17,6 +18,7 @@ const AppLayout = () => {
             <Header />
             <Outlet />
             <Footer />
+            <NavigationBar />
 
             <DeveloperToolbar />
         </AuthProvider>
