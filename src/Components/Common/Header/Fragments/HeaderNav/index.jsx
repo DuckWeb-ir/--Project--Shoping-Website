@@ -38,14 +38,14 @@ function HeaderNav() {
     ];
     return (
         <div>
-            <div dir="rtl" className="relative z-10">
+            <div dir="rtl" className="relative z-10 hidden md:block">
                 <nav
                     className=" mx-auto h-14 w-[85%] border-b border-gray-200 bg-white "
                 >
                     <div className="container mx-auto flex h-full items-center px-3">
 
                         {/* Category CTA */}
-                        <Button variant="primary" icon={<Layers />} variant="primary" >
+                        <Button variant="primary" icon={<Layers />}  >
 
                             دسته‌بندی کالاها
 
@@ -53,10 +53,11 @@ function HeaderNav() {
 
 
                         {/* Divider */}
-                        <div className="mx-5 h-6 w-px bg-gray-200" />
+                        <div className="mx-2 lg:mx-5 h-6 w-px bg-gray-200" />
 
                         {/* Links */}
-                        <div className="flex h-full items-center gap-7">
+
+                        <div className="flex h-full items-center  gap-5 lg:gap-7 ">
                             {navLinks.map((link) => {
                                 const Icon = link.icon;
 
@@ -67,9 +68,9 @@ function HeaderNav() {
                                         className={({ isActive }) => `
                                         group relative
                                         flex h-full items-center
-                                        gap-1.5
+                                        gap-1.5 
                                         whitespace-nowrap
-                                        text-sm font-bold
+                                        text-xs lg:text-sm font-bold
                                         transition-colors
 
                                         after:absolute
