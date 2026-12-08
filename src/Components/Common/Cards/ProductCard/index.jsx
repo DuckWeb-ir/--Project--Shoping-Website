@@ -23,7 +23,7 @@ function ProductCart({ product }) {
                 </p>
 
                 {/* Persian Title */}
-                <h3 className="bg-amber-300 min-h-12 sm:min-h-14 text-right text-xs sm:text-sm font-bold leading-6 sm:leading-7 text-secondary-800 line-clamp-2">
+                <h3 className=" min-h-12 sm:min-h-14 text-right text-xs sm:text-sm font-bold leading-6 sm:leading-7 text-secondary-800 line-clamp-2">
                     {product.title}
                 </h3>
 
@@ -58,7 +58,7 @@ function ProductCart({ product }) {
                     price={product.price}
                     oldPrice={product.oldPrice}
                     discount={product.discount}
-                    size="responsive"
+                    size="responsiveSm"
                 />
             </div>
         </div>

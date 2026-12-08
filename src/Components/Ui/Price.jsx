@@ -7,9 +7,9 @@ const sizes = {
         badge: 'gap-0.5 rounded-lg px-1 py-1 text-xs',
         icon: 'size-3',
         box: 'space-y-0.5',
-        old: 'text-[10px]',
+        old: 'text-[12px]',
         price: 'text-base',
-        unit: 'text-[10px]',
+        unit: 'text-[12px]',
     },
     md: {
         wrapper: 'gap-2 pt-2',
@@ -30,7 +30,7 @@ const sizes = {
         unit: 'text-sm',
     },
     // md on small screens, lg from the lg breakpoint
-    responsive: {
+    responsiveLg: {
         wrapper: 'gap-2 pt-2 lg:gap-3 lg:pt-3',
         badge: 'gap-1 rounded-xl px-1.5 py-2 text-base lg:gap-1 lg:rounded-2xl lg:px-2 lg:py-3 lg:text-xl',
         icon: 'size-4.25 lg:size-5.5',
@@ -38,6 +38,16 @@ const sizes = {
         old: 'text-xs lg:text-sm',
         price: 'text-lg lg:text-2xl',
         unit: 'text-xs lg:text-sm',
+    },
+    // sm on small screens, md from the md breakpoint
+    responsiveSm: {
+        wrapper: 'gap-1.5 pt-0 md:gap-2 md:pt-2',
+        badge: 'gap-0.5 rounded-lg px-1.5 py-1.5 text-sm md:gap-1 md:rounded-xl md:px-1.5 md:py-2 md:text-base',
+        icon: 'size-3 md:size-4.25',
+        box: 'space-y-0.5 md:space-y-1',
+        old: 'text-[12px] md:text-xs',
+        price: 'text-base md:text-lg',
+        unit: 'text-[12px] md:text-xs',
     },
 }
 
