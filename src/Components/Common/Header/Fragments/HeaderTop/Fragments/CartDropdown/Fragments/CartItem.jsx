@@ -1,4 +1,5 @@
 import Price from '../../../../../../../Ui/Price'
+import CartCounter from './CartCounter'
 
 function CartItem({ product }) {
     return (
@@ -12,7 +13,8 @@ function CartItem({ product }) {
             </div>
             <div className="flex flex-col gap-2 w-full">
                 <h1 className='text-sm font-bold line-clamp-2 h-10'>{product.title}</h1>
-                <div className="">
+                <div className="flex items-center justify-between">
+                    <CartCounter />
                     <Price
                         price={product.price}
                         oldPrice={product.oldPrice}

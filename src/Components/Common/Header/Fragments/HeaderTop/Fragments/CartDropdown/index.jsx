@@ -10,7 +10,7 @@ function CartDropdown({ items = [1] }) {
             {/* Cart Button */}
             <CartButton items={items} />
             {/* Dropdown Content */}
-            <div className="invisible absolute left-0 top-12 z-50 w-100 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 box-style">
+            <div className="invisible absolute left-0 top-12 z-50 w-120 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 box-style">
 
                 {/* Cart Header */}
                 <CartHeader items={items} />
