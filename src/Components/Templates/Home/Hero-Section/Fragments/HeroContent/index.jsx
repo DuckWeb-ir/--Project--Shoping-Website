@@ -36,7 +36,10 @@ function HeroContent() {
                 {/* title */}
                 <h1 className="flex flex-col text-2xl font-extrabold leading-snug md:text-2xl lg:text-4xl xl:text-5xl xl:leading-15">
                     <span>آینده تکنولوژی را</span>
-                    <span>همین امروز تجربه کنید</span>
+                    <span>
+                        <span>همین امروز </span>
+                        <span className='text-primary-500 text-shadow-2xs text-shadow-amber-50'> تجربه کنید</span>
+                    </span>
                 </h1>
 
                 {/* description */}

@@ -3,7 +3,7 @@ import CartCounter from './CartCounter'
 
 function CartItem({ product }) {
     return (
-        <div className="flex gap-2 items-center ">
+        <div className="flex gap-3 items-center py-4 first:pt-0">
             <div className="flex size-27 items-center justify-center pb-4 shrink-0">
                 <img
                     src={product.image}
@@ -11,7 +11,7 @@ function CartItem({ product }) {
                     className="size-full object-contain"
                 />
             </div>
-            <div className="flex flex-col gap-2 w-full">
+            <div className="flex flex-col gap-3 w-full">
                 <h1 className='text-sm font-bold line-clamp-2 h-10'>{product.title}</h1>
                 <div className="flex items-center justify-between">
                     <CartCounter />

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Title from "./Elements/Title";
 import img from "../../../../../../../public/assets/static/ProductGalleryImage/2.webp"
 import { Minus, Palette, Plus, ShieldCheck, ShoppingBag } from "lucide-react";
 import { formatPrice } from "../../../../../../lib/helper/price";

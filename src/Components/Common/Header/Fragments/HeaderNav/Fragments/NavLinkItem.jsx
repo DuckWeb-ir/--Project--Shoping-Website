@@ -29,7 +29,7 @@ function NavLinkItem({ link }) {
         >
             <Icon
                 className="
-                size-[17px]
+                size-4.25
                 transition-colors
                 group-hover:text-primary-500
             "
