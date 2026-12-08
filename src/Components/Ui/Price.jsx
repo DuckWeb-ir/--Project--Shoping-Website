@@ -1,8 +1,16 @@
-import React from 'react'
 import { Zap } from 'lucide-react'
 import { formatPrice } from '../../utils/toPersianNumber'
 
 const sizes = {
+    sm: {
+        wrapper: 'gap-1.5 pt-0',
+        badge: 'gap-0.5 rounded-lg px-1 py-1 text-xs',
+        icon: 'size-3',
+        box: 'space-y-0.5',
+        old: 'text-[10px]',
+        price: 'text-base',
+        unit: 'text-[10px]',
+    },
     md: {
         wrapper: 'gap-2 pt-2',
         badge: 'gap-1 rounded-xl px-1.5 py-2 text-base',
@@ -33,43 +41,45 @@ const sizes = {
     },
 }
 
-function Price({ product, size = 'md' }) {
+function Price({
+    price,
+    oldPrice,
+    discount,
+    size = 'md',
+    showBadge = true,
+    showUnit = false,
+}) {
     const s = sizes[size] ?? sizes.md
-    const hasDiscount = product.discount > 0 && product.oldPrice
+    const hasDiscount = discount > 0 && oldPrice > 0
 
     return (
-        <div>
-            {/* Price */}
-            <div className={`flex items-end  ${s.wrapper} ${hasDiscount ? 'justify-between' : 'justify-end'}`}>
-                {/* Discount */}
-                {hasDiscount &&
-                    <div className={`flex items-center border text-primary-600 ${s.badge}`}>
-                        <span className="font-bold pt-1">
-                            {product.discount}٪
-                        </span>
-                        <Zap className={s.icon} fill="currentColor" />
-                    </div>
-                }
-
-
-                <div className={`text-left ${s.box}`}>
-                    {hasDiscount &&
-                        <div className="flex justify-end ">
-                            <p className={`text-secondary-400 line-through ${s.old}`}>
-                                {formatPrice(product.oldPrice)}
-                            </p>
-                            <span className={`mr-1 font-extrabold text-secondary-900 ${s.unit}`}>
-                                تومان
-                            </span>
-                        </div>
-                    }
-
-                    <p className={`font-extrabold text-secondary-900 ${s.price}`}>
-                        {formatPrice(product.price)}
-                    </p>
+        <div className={`flex items-end ${s.wrapper} ${hasDiscount && showBadge ? 'justify-between' : 'justify-end'}`}>
+            {/* Discount badge */}
+            {hasDiscount && showBadge && (
+                <div className={`flex items-center border text-primary-600 ${s.badge}`}>
+                    <span className="pt-1 font-bold">{discount}٪</span>
+                    <Zap className={s.icon} fill="currentColor" />
                 </div>
+            )}
+
+            <div className={`text-left ${s.box}`}>
+                {hasDiscount && (
+                    <div className="flex justify-end">
+                        <p className={`text-secondary-400 line-through ${s.old}`}>
+                            {formatPrice(oldPrice)}
+                        </p>
+                        <span className={`mr-1 font-extrabold text-secondary-900 ${s.unit}`}>
+                            تومان
+                        </span>
+                    </div>
+                )}
+
+                <p className={`font-extrabold text-secondary-900 ${s.price}`}>
+                    {formatPrice(price)}
+                    {showUnit && <span className={`mr-1 ${s.unit}`}>تومان</span>}
+                </p>
             </div>
-        </div >
+        </div>
     )
 }
 

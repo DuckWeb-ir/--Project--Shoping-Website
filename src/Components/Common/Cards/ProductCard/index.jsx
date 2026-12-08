@@ -57,8 +57,13 @@ function ProductCart({ product }) {
                 </div>
 
                 {/* Price */}
-                <Price product={product} size="md" />
-            </div>
+<Price
+    price={product.price}
+    oldPrice={product.oldPrice}
+    discount={product.discount}
+    size="md"
+/>        
+    </div>
         </div>
     );
 }

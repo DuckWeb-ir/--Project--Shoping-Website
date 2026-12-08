@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import Title from "./Elements/Title";
-import Variants from "./Elements/Variants";
-import Entity from "./Elements/Entity";
 import img from "../../../../../../../public/assets/static/ProductGalleryImage/2.webp"
 import { Minus, Palette, Plus, ShieldCheck, ShoppingBag } from "lucide-react";
 import { formatPrice } from "../../../../../../lib/helper/price";
@@ -56,7 +54,7 @@ const CartProduct = () => {
             {/* price and quantity */}
             <div className="flex flex-row-reverse  md:flex-col items-center md:items-stretch justify-between gap-4 pt-4 md:pt-0 border-t border-secondary-100 md:border-t-0 md:py-3 xl:py-6">
                 {/* price */}
-                <Price product={products[0]} size="responsive" />
+                <Price price={products[0].price} oldPrice={products[0].oldPrice} discount={products[0].discount} size="responsive" />
                 {/* quantity */}
                 <div className="flex flex-col items-start gap-2">
                     <span className="hidden md:block text-sm font-medium text-gray-500">

@@ -1,27 +1,25 @@
-import { Link } from 'react-router'
-import { ShoppingCart } from 'lucide-react'
-import Button from '../../../../../../Ui/Btn'
+import CartButton from './Fragments/CartButton'
+import CartHeader from './Fragments/CartHeader'
+import CartEmpty from './Fragments/CartEmpty'
+import CartItemsList from './Fragments/CartItemsList'
+import CartFooter from './Fragments/CartFooter'
 
-function CartDropdown({ items = [] }) {
+function CartDropdown({ items = [1] }) {
     return (
         <div className="group relative">
-            <Button icon={<ShoppingCart />} variant="outline" className="relative">
-                <span className="absolute -right-1.5 -top-1.5 flex size-4.5 items-center justify-center rounded-full bg-primary-500 text-[10px] font-bold text-white leading-none pt-0.5">
-                    {items.length}
-                </span>
-            </Button>
+            {/* Cart Button */}
+            <CartButton items={items} />
+            {/* Dropdown Content */}
+            <div className="invisible absolute left-0 top-12 z-50 w-100 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 box-style">
 
-            <div className="invisible absolute left-0 top-full z-50 w-72 rounded-xl border bg-white p-4 opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                {items.length === 0 ? (
-                    <p className="text-sm text-gray-500">سبد خرید خالی است</p>
-                ) : (
-                    <>
-                        {/* اینجا CartDropdownItem را map کن */}
-                        <Link to="/cart" className="mt-3 block text-center text-sm text-primary-500">
-                            مشاهده سبد خرید
-                        </Link>
-                    </>
-                )}
+                {/* Cart Header */}
+                <CartHeader items={items} />
+
+                {items.length === 0 ? <CartEmpty /> : <CartItemsList />}
+
+                {/* Cart Footer */}
+                {items.length > 0 && <CartFooter />}
+
             </div>
         </div>
     )

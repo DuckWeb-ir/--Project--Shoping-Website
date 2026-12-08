@@ -55,7 +55,7 @@ function SideBar() {
 
 
             {/* price */}
-            <Price product={products[0]} size="lg" />
+            <Price price={products[0].price} oldPrice={products[0].oldPrice} discount={products[0].discount} size="lg" />
 
             {/*add to cart btn */}
 
