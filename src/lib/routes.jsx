@@ -19,7 +19,6 @@ import Forbidden from "../Pages/Forbiden.jsx";
 import NotFound from "../Pages/NotFound.jsx";
 import ModeratorProducts from "../Pages/Dashboard/moderator/products/page.jsx";
 import Test from "../Pages/Test.jsx";
-import Contact from "../Components/Contact/index.jsx";
 import ModeratorCategories from "../Pages/Dashboard/moderator/Categories/page.jsx";
 import ModeratorUsers from "../Pages/Dashboard/moderator/Users/page.jsx";
 import NewProductPage from "../Pages/NewProductPage.jsx";
@@ -33,20 +32,17 @@ const router = createBrowserRouter([
         children: [
             { index: true, element: <HomePage /> },
             { path: "about-us", element: <AboutUSPage /> },
-
-
             { path: "contact-us", element: <ContactUSPage /> },
-            { path: "contact", element: <Contact /> },
 
-            { path: "shop", element: <Shop /> },
 
             { path: "articles", element: <Articles /> },
             { path: "/articles/:articleID", element: <Article /> },
 
             { path: "cart", element: <CartPage /> },
             { path: "product/:productID", element: <ProductPage /> },
-            { path: "newProduct/:productID", element: <NewProductPage /> }
-            ,
+            { path: "newProduct/:productID", element: <NewProductPage /> },
+
+            { path: "shop", element: <Shop /> },
 
             { path: "forbidden", element: <Forbidden /> },
             { path: '*', element: <NotFound /> },

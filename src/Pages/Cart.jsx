@@ -1,10 +1,10 @@
 import { Trash } from "lucide-react";
 import Checkout from "../Components/Templates/Cart/Checkout";
-import CartProduct from "../Components/Templates/Cart/Content/Fragments/CartProduct";
 import CartTitle from "../Components/Templates/Cart/Content/Fragments/CartTitle";
 import EmptyCart from "../Components/Templates/Cart/EmptyBasket";
 import BestSelling from "../Components/Templates/Home/Best-Selling";
 import Button from "../Components/Ui/Btn";
+import CartProductCard from "../Components/Templates/Cart/Content/Fragments/CartProductCard";
 
 const CartPage = () => {
     const cartLength = 2;
@@ -29,7 +29,7 @@ const CartPage = () => {
                         {/* cart-products-container */}
                         <div className=" space-y-4 mt-2">
                             {Array.from({ length: cartLength }).map((product, index) => (
-                                <CartProduct {...product} />
+                                <CartProductCard {...product} />
                             ))}
                         </div>
                     </div>

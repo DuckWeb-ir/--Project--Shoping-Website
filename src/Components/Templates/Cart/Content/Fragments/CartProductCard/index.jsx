@@ -1,0 +1,73 @@
+import React, { useState } from "react";
+import img from "../../../../../../../public/assets/static/ProductGalleryImage/2.webp"
+import { Minus, Palette, Plus, ShieldCheck, ShoppingBag } from "lucide-react";
+import { formatPrice } from "../../../../../../lib/helper/price";
+import Price from "../../../../../Ui/Price";
+import products from "../../../../../../lib/products";
+import Counter from "../../../../../Ui/Counter";
+
+const CartProductCard = () => {
+    const [count, setCount] = useState(1);
+
+    return (
+        // card
+        <div className="flex flex-col md:flex-row box-style p-4 lg:p-8">
+            <div className="flex gap-4 lg:gap-5 items-center">
+                {/* image */}
+                <div className="w-full max-w-30 mx-auto aspect-square md:mx-0 md:max-w-none md:aspect-auto md:size-40 lg:size-52 xl:size-60 shrink-0 rounded-xl overflow-hidden">
+                    <img src={img} alt="" className="size-full object-cover" />
+                </div>
+                {/* detail */}
+                <div className="flex-1 min-w-0 md:max-w-120 md:py-3 xl:py-6 space-y-3">
+                    <h1 className="font-bold text-sm lg:text-lg line-clamp-3">
+                        گوشی موبایل سامسونگ Galaxy S25 Ultra 5G ظرفیت ۲۵۶ گیگابایت رم ۱۲ گیگابایت - ویتنام
+                    </h1>
+
+                    <div className="space-y-3 md:pr-3 text-sm lg:text-base">
+                        {/* seller */}
+                        <div className="flex items-center gap-2">
+                            <div className="flex flex-center bg-primary-50 size-8 lg:size-9 rounded-2xl">
+                                <ShoppingBag className="text-primary-600" size={18} />
+                            </div>
+                            <span>تکنولند</span>
+                        </div>
+
+                        {/* guarantee */}
+                        <div className="flex items-center gap-2">
+                            <div className="flex flex-center bg-primary-50 size-8 lg:size-9 rounded-2xl">
+                                <ShieldCheck className="text-primary-600" size={18} />
+                            </div>
+                            <span>۱۸ ماه گارانتی شرکتی</span>
+                        </div>
+
+                        {/* color */}
+                        <div className="flex items-center gap-2">
+                            <div className="flex flex-center bg-primary-50 size-8 lg:size-9 rounded-2xl">
+                                <Palette className="text-primary-600" size={18} />
+                            </div>
+                            <span>رنگ : </span>
+                            <span className="bg-black size-3.5 rounded-sm"></span>
+                            <span>مشکی</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* price and quantity */}
+            <div className="flex flex-row-reverse  md:flex-col items-center md:items-stretch justify-between gap-4 pt-4 md:pt-0 border-t border-secondary-100 md:border-t-0 md:py-3 xl:py-6">
+                {/* price */}
+                <Price price={products[0].price} oldPrice={products[0].oldPrice} discount={products[0].discount} size="responsive" />
+                {/* quantity */}
+                <div className="flex flex-col items-start gap-2">
+                    <span className="hidden md:block text-sm font-medium text-gray-500">
+                        تعداد محصول :
+                    </span>
+
+                    <Counter value={count} onChange={setCount} size="responsive" />
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default CartProductCard;

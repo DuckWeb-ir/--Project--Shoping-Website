@@ -4,7 +4,7 @@ import Button from "../Ui/Btn";
 const SectionTitle = ({ text, description, btn = false, btnText = 'مشاهده همه ', icon = <Radar />, children }) => {
 
     return (
-        <div className="flex items-center justify-between gap-2 sm:gap-4 group mb-1">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 group mb-3">
             {/* Title */}
             <div className="flex min-w-0 flex-col">
                 <div className="flex items-center gap-1.5 sm:gap-2">

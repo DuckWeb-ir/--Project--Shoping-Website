@@ -51,8 +51,7 @@ const buttonSizes = {
     `,
     responsive:
         "h-9 gap-2 rounded-lg px-3.5 text-sm [&_svg]:size-4.5 " +
-        "lg:h-10 lg:px-4 lg:[&_svg]:size-5 " +
-        "xl:h-12 xl:gap-2.5 xl:px-4.5 xl:text-base xl:[&_svg]:size-5.5",
+        "lg:h-10 lg:px-4 lg:[&_svg]:size-5 "
 };
 
 const iconSizes = {
@@ -81,6 +80,7 @@ export default function Button({
     variant = "primary",
     className,
     to,
+    type = "button",
     ...props
 }) {
     const Component = to ? Link : "button";
@@ -109,7 +109,7 @@ export default function Button({
 
     return (
         <Component
-            {...(to ? { to } : { type: "button" })}
+            {...(to ? { to } : { type })}
             className={clsx(
                 `
                 group

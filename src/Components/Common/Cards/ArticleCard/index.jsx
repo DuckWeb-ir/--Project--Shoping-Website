@@ -4,10 +4,10 @@ import Button from '../../../Ui/Btn'
 
 function ArticleCard({ article }) {
     return (
-        <article className="group overflow-hidden w-full bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg rounded-2xl shadow-card-md border border-secondary-200/80">
+        <article className="group overflow-hidden w-full bg-white transition-all duration-300 md:hover:-translate-y-1 hover:shadow-lg rounded-2xl shadow-card-md border border-secondary-200/80">
 
             {/* Image */}
-            <div className="relative aspect-video sm:aspect-[16/10] lg:h-55 lg:aspect-auto overflow-hidden m-3 sm:m-4 rounded-xl sm:rounded-2xl">
+            <div className="relative aspect-video sm:aspect-16/10 lg:h-55 lg:aspect-auto overflow-hidden m-3 sm:m-4 rounded-xl sm:rounded-2xl">
                 <img
                     src={article.image}
                     alt={article.title}
@@ -21,7 +21,7 @@ function ArticleCard({ article }) {
             {/* Content */}
             <div className="space-y-2 sm:space-y-3 p-3 sm:p-4 pt-0 sm:pt-0">
 
-                <h3 className="flex items-start gap-2 line-clamp-2 min-h-12 sm:min-h-14 text-xs sm:text-sm font-bold leading-6 sm:leading-7 text-gray-800">
+                <h3 className="flex items-start gap-2 line-clamp-2 min-h-12 sm:min-h-14 text-sm font-bold leading-6 sm:leading-7 text-gray-800">
                     <div className="text-primary-600 shrink-0 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-6 sm:[&>svg]:h-6">
                         <Feather />
                     </div>
@@ -50,7 +50,8 @@ function ArticleCard({ article }) {
                     <Button
                         icon={<MousePointer2 />}
                         iconPosition="left"
-                        iconSize={"md"}
+                        iconSize="md"
+                        size="responsive"
                         className="w-full min-[420px]:w-auto justify-center shrink-0"
                     >
                         مطالعه

@@ -6,7 +6,7 @@ function ProductCart({ product }) {
     return (
         <div className="group box-style overflow-hidden w-56 sm:w-65 lg:w-75 p-3 sm:p-4">
             {/* Product Image */}
-            <div className="flex h-40 sm:h-48 lg:h-52 items-center justify-center overflow-hidden">
+            <div className="flex h-40 sm:h-48 lg:h-52 items-center justify-center ">
                 <img
                     src={product.image}
                     alt={product.title}
