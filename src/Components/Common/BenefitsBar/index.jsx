@@ -1,5 +1,7 @@
 import React from 'react'
 import { TruckElectric, Award, ShieldCheck, Lock, Headset } from "lucide-react";
+import BenefitItem from './Fragments/BenefitItem';
+
 const features = [
     {
         icon: Headset,
@@ -31,23 +33,15 @@ function BenefitsBar() {
 
 
     return (
-        <div className='flex items-center gap-1.5 w-full bg-white rounded-2xl h-25 divide-x divide-primary-300 shadow-card-md '>
-            {features.map((feature, index) => {
-                const Icon = feature.icon;
+        <div className='hidden lg:flex items-center gap-1.5 w-full bg-white rounded-2xl h-25 divide-x divide-primary-300 shadow-card-md '>
+            {features.map((feature) => {
+                // const Icon = feature.icon;
 
                 return (
+                    <>
+                        <BenefitItem {...feature} />
 
-                    <div className="flex items-center justify-center gap-4 w-full">
-                        <Icon
-                            className="size-11 text-primary-500"
-                            strokeWidth={1.5}
-                        />
-
-                        <div className="flex flex-col gap-1">
-                            <h1 className='font-bold'>{feature.title}</h1>
-                            <p className='text-xs'>{feature.description}</p>
-                        </div>
-                    </div>
+                    </>
                 )
 
             }
