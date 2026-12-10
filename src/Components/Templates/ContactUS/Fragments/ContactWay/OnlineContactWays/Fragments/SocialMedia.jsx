@@ -1,6 +1,6 @@
 import { Send } from 'lucide-react'
 import SocialItem from './SocialItem'
-import { socialLinks } from '../../../../../../lib/contactData'
+import { socialLinks } from '../../../../../../../lib/contactData'
 
 function SocialMedia() {
     return (

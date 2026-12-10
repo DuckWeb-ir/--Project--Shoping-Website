@@ -2,9 +2,9 @@ import { GlobeCheck } from 'lucide-react'
 import ContactCard from './Fragments/ContactCard'
 import SocialMedia from './Fragments/SocialMedia'
 import FAQ from './Fragments/FAQ'
-import { contactCards } from '../../../../../lib/contactData'
+import { contactCards } from '../../../../../../lib/contactData'
 
-function ContactWays() {
+function OnlineContactWays() {
     return (
         <div className="xl:w-[60%] rounded-2xl shadow-card-md p-7 xl:p-10 bg-white">
 
@@ -37,4 +37,4 @@ function ContactWays() {
     )
 }
 
-export default ContactWays
+export default OnlineContactWays

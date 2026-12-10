@@ -1,5 +1,5 @@
 import { MessageCircleQuestionMark } from 'lucide-react'
-import Button from '../../../../../Ui/Btn'
+import Button from '../../../../../../Ui/Btn'
 
 function FAQ() {
     return (

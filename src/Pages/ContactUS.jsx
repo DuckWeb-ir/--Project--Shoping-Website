@@ -1,8 +1,8 @@
 import contactusImg from '../../public/assets/static/contactus.png'
 import SectionHeader from '../Components/Common/SectionHeader'
 import MessageForm from '../Components/Templates/ContactUS/Fragments/MessageForm'
-import ContactWays from '../Components/Templates/ContactUS/Fragments/ContactWay'
 import Branches from '../Components/Templates/ContactUS/Fragments/ContactWay/Branches'
+import OnlineContactWays from '../Components/Templates/ContactUS/Fragments/ContactWay/OnlineContactWays'
 
 function Contact() {
     return (
@@ -16,7 +16,7 @@ function Contact() {
             />
 
             {/* Main  */}
-            <div className="">
+            <main className="">
                 {/* راه های ارتباط غیر حضوری */}
                 <div className="flex flex-col xl:flex-row gap-5 xl:gap-10 mt-10">
 
@@ -24,14 +24,14 @@ function Contact() {
                     <MessageForm />
 
                     {/* Contact Ways */}
-                    <ContactWays />
+                    <OnlineContactWays />
 
                 </div>
 
                 {/* راه های حضوری */}
                 <Branches />
 
-            </div>
+            </main>
 
         </div>
     )
