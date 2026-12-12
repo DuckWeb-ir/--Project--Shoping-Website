@@ -1,5 +1,5 @@
+import PageLabel from "../../../../Components/Templates/Dashboard/common/PageLabel";
 import ModeratorProductsTable from "../../../../Components/Templates/Dashboard/templates/moderator/products/ModeratorProductsTable";
-import PageLabel from "./../../../../Components/Templates/Dashboard/ui/PageLabel";
 
 const ModeratorProducts = () => {
   return (

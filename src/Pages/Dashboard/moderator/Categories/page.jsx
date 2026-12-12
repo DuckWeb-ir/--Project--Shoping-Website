@@ -1,7 +1,7 @@
 import React from 'react'
-import PageLabel from '../../../../Components/Templates/Dashboard/ui/PageLabel'
 import ModeratorCategoriesTable from '../../../../Components/Templates/Dashboard/templates/moderator/categories/ModeratorCategoriesTable'
 import ModeratorSubCategoriesTable from '../../../../Components/Templates/Dashboard/templates/moderator/categories/ModeratorSubCategoriesTable'
+import PageLabel from '../../../../Components/Templates/Dashboard/common/PageLabel'
 
 function ModeratorCategories() {
     return (

@@ -1,6 +1,6 @@
 import React from 'react'
 import ModeratorUsersTable from '../../../../Components/Templates/Dashboard/templates/moderator/Users/ModeratorUsersTable'
-import PageLabel from '../../../../Components/Templates/Dashboard/ui/PageLabel'
+import PageLabel from '../../../../Components/Templates/Dashboard/common/PageLabel'
 
 function ModeratorUsers() {
     return (
