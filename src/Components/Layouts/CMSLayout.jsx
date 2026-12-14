@@ -1,13 +1,14 @@
 import { Outlet } from "react-router";
 import { Toaster } from "sonner";
 import { AuthProvider } from "../../context/AuthProvider";
+import { DirectionProvider } from "@/Components/Ui/shadcn/direction";
 import {
     SidebarInset,
     SidebarProvider,
-    SidebarTrigger,
 } from "@/Components/Ui/shadcn/sidebar";
 import { TooltipProvider } from "@/Components/Ui/shadcn/tooltip";
 import DashboardSidebar from "@/Components/Templates/Dashboard/common/Layout/DashboardSidebar";
+import DashboardHeader from "@/Components/Templates/Dashboard/common/Layout/DashboardHeader";
 
 const CMSLayout = () => {
     return (
@@ -18,17 +19,19 @@ const CMSLayout = () => {
                     fontWeight: 500,
                 }
             }} />
-            <TooltipProvider>
-                <SidebarProvider>
-                    <DashboardSidebar />
-                    <SidebarInset className="bg-zinc-50">
-                        <section id="content" className="p-4">
-                            <SidebarTrigger />
-                            <Outlet />
-                        </section>
-                    </SidebarInset>
-                </SidebarProvider>
-            </TooltipProvider>
+            <DirectionProvider direction="rtl">
+                <TooltipProvider>
+                    <SidebarProvider>
+                        <DashboardSidebar />
+                        <SidebarInset className="">
+                            <DashboardHeader />
+                            <section id="content" className="p-4">
+                                <Outlet />
+                            </section>
+                        </SidebarInset>
+                    </SidebarProvider>
+                </TooltipProvider>
+            </DirectionProvider>
         </AuthProvider>
     );
 };

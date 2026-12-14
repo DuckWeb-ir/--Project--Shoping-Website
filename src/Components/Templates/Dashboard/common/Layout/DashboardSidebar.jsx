@@ -2,7 +2,6 @@
 import { useContext } from "react";
 import { useNavigate } from "react-router";
 import { LogOut } from "lucide-react";
-import AuthContext from "@/context/authContext";
 import {
     Sidebar,
     SidebarContent,
@@ -14,6 +13,7 @@ import {
 } from "@/Components/Ui/shadcn/sidebar";
 import NavMain from "./NavMain";
 import { moderatorNav } from "./navigation";
+import AuthContext from "@/context/AuthContext";
 
 const DashboardSidebar = () => {
     const { refreshUser, Logout } = useContext(AuthContext);
