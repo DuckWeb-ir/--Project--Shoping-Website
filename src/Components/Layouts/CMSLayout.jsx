@@ -1,7 +1,13 @@
 import { Outlet } from "react-router";
-import Sidebar from "./../Common/Sidebar"
-import { AuthProvider } from "../../context/AuthProvider";
 import { Toaster } from "sonner";
+import { AuthProvider } from "../../context/AuthProvider";
+import {
+    SidebarInset,
+    SidebarProvider,
+    SidebarTrigger,
+} from "@/Components/Ui/shadcn/sidebar";
+import { TooltipProvider } from "@/Components/Ui/shadcn/tooltip";
+import DashboardSidebar from "@/Components/Templates/Dashboard/common/Layout/DashboardSidebar";
 
 const CMSLayout = () => {
     return (
@@ -12,12 +18,17 @@ const CMSLayout = () => {
                     fontWeight: 500,
                 }
             }} />
-            <main id="application" className="flex gap-10 min-h-dvh bg-zinc-50">
-                <Sidebar />
-                <section className="container mx-auto  py-4" id="content">
-                    <Outlet />
-                </section>
-            </main>
+            <TooltipProvider>
+                <SidebarProvider>
+                    <DashboardSidebar />
+                    <SidebarInset className="bg-zinc-50">
+                        <section id="content" className="p-4">
+                            <SidebarTrigger />
+                            <Outlet />
+                        </section>
+                    </SidebarInset>
+                </SidebarProvider>
+            </TooltipProvider>
         </AuthProvider>
     );
 };
