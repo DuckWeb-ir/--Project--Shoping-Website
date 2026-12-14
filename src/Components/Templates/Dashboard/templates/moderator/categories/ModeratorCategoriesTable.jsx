@@ -3,12 +3,17 @@ import { BiPencil, BiPlus, BiTrash } from "react-icons/bi";
 import useCategories from "../../../../../../Hooks/useCategories";
 import { removeCategory } from "../../../../../../Services/category.service";
 import Confirm from "../../../../../Common/Confirm";
-import Table from "../../../common/Table";
-import TableBody from "../../../common/Table/TableBody";
-import TableCell from "../../../common/Table/TableCell";
-import TableHead from "../../../common/Table/TableHead";
-import TableRow from "../../../common/Table/TableRow";
-import TableToolbar from "../../../common/Table/TableToolbar";
+
+import { Button } from "@/Components/Ui/shadcn/button";
+import { Input } from "@/Components/Ui/shadcn/input";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/Components/Ui/shadcn/table";
 
 const ModeratorCategoriesTable = () => {
     const { categories, isLoading, error, refetch } = useCategories();
@@ -18,7 +23,6 @@ const ModeratorCategoriesTable = () => {
 
     const handleRemove = async () => {
         setIsDeleting(true);
-
         try {
             await removeCategory(removeCategory._id);
             toast.success("محصول با موفقیت حذف شد");
@@ -32,37 +36,42 @@ const ModeratorCategoriesTable = () => {
     };
 
     return (
-        <>
+        <div className="border rounded-2xl">
+            {/* TableToolbar  */}
+            <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
+
+                <h2 className="text-lg font-black text-zinc-800">
+                    تمامی دسته‌بندی‌ها
+                </h2>
+
+                <div className="w-full sm:max-w-xs">
+                    <Input
+                        type="search"
+                        placeholder="جست‌وجوی دسته‌بندی..."
+                        aria-label="جست‌وجوی دسته‌بندی‌ها"
+                    />
+
+                </div>
+
+            </div>
             <Table>
-                <TableToolbar useFlexBetween>
-                    <div>
-                        <h2 className="font-black text-lg text-zinc-800">
-                            تمامی دسته‌بندی‌ها
-                        </h2>
-                    </div>
 
-                    <div className="flex items-center gap-3">
-                        <button className="px-3 hover:opacity-90 flex items-center h-10 rounded-md bg-blue-500 text-white">
-                            <BiPlus />
-                            <span>ایجاد دسته‌بندی</span>
-                        </button>
-                    </div>
-                </TableToolbar>
-
-                <TableHead>
-                    <TableRow className="">
-                        <TableCell>عنوان</TableCell>
-                        <TableCell>لینک</TableCell>
-                        <TableCell>تعداد فیلتر</TableCell>
-                        <TableCell>تعداد زیردسته‌بندی</TableCell>
-                        <TableCell>عملیات</TableCell>
+                <TableHeader className="bg-zinc-50/80">
+                    <TableRow className="hover:bg-transparent">
+                        <TableHead>عنوان</TableHead>
+                        <TableHead>لینک</TableHead>
+                        <TableHead>تعداد فیلتر</TableHead>
+                        <TableHead>تعداد زیردسته‌بندی</TableHead>
+                        <TableHead className="w-28 text-center">
+                            عملیات
+                        </TableHead>
                     </TableRow>
-                </TableHead>
+                </TableHeader>
+                <TableBody className="text-xs font-medium text-zinc-600 [&_tr]:h-16">
 
-                <TableBody className="text-zinc-600 *:h-16! font-medium text-xs!">
                     {isLoading && (
                         <TableRow>
-                            <TableCell colSpan={3} className="text-center text-zinc-400">
+                            <TableCell colSpan={5} className="text-center text-zinc-400">
                                 در حال بارگزاری ...
                             </TableCell>
                         </TableRow>
@@ -70,7 +79,7 @@ const ModeratorCategoriesTable = () => {
 
                     {!isLoading && error && (
                         <TableRow>
-                            <TableCell colSpan={3} className="text-center text-red-500">
+                            <TableCell colSpan={5} className="text-center text-red-500">
                                 {error || "خطا در دریافت دسته‌بندی‌ها"}
                             </TableCell>
                         </TableRow>
@@ -78,7 +87,7 @@ const ModeratorCategoriesTable = () => {
 
                     {!isLoading && !error && categories.length === 0 && (
                         <TableRow>
-                            <TableCell colSpan={3} className="text-center text-zinc-400">
+                            <TableCell colSpan={5} className="text-center text-zinc-400">
                                 هنوز دسته‌بندی‌ای ثبت نشده
                             </TableCell>
                         </TableRow>
@@ -86,33 +95,45 @@ const ModeratorCategoriesTable = () => {
 
                     {!isLoading &&
                         !error &&
-                        categories.map((category) => {
-                            return (
-                                <TableRow key={category._id}>
-                                    <TableCell>{category.title}</TableCell>
-                                    <TableCell>{category.slug}</TableCell>
-                                    <TableCell>{category.filters?.length}</TableCell>
-                                    <TableCell>{category.subCategories?.length}</TableCell>
+                        categories.map((category) => (
+                            <TableRow key={category._id}>
 
-                                    <TableCell>
-                                        <button
-                                            className="text-blue-500 hover:bg-blue-50 p-2 rounded-md"
-                                            title="ویرایش"
-                                        >
-                                            <BiPencil />
-                                        </button>
+                                <TableCell>{category.title}</TableCell>
 
-                                        <button
-                                            className="text-red-500 hover:bg-blue-50 p-2 rounded-md"
-                                            title="حذف"
-                                            onClick={() => setDeletingCategory(category)}
-                                        >
-                                            <BiTrash />
-                                        </button>
-                                    </TableCell>
-                                </TableRow>
-                            );
-                        })}
+                                <TableCell>{category.slug}</TableCell>
+
+                                <TableCell>{category.filters?.length}</TableCell>
+
+                                <TableCell>{category.subCategories?.length}</TableCell>
+
+                                <TableCell className="text-center">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-blue-500 hover:bg-blue-50"
+                                        title="ویرایش"
+                                        aria-label="ویرایش دسته‌بندی"
+                                        type="button"
+                                    >
+                                        <BiPencil />
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-red-500 hover:bg-red-50"
+                                        title="حذف"
+                                        aria-label="حذف دسته‌بندی"
+                                        type="button"
+                                        onClick={() => setDeletingCategory(category)}
+                                    >
+                                        <BiTrash />
+                                    </Button>
+                                </TableCell>
+
+                            </TableRow>
+                        ))
+                    }
+
                 </TableBody>
             </Table>
 
@@ -124,7 +145,7 @@ const ModeratorCategoriesTable = () => {
                 onCancel={() => setDeletingCategory(null)}
                 isLoading={isDeleting}
             />
-        </>
+        </div>
     );
 };
 
