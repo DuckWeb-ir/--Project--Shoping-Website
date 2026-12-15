@@ -13,6 +13,7 @@ import {
 import useConfirmDelete from "@/Hooks/useConfirmDelete";
 import useCategories from "@/Hooks/useCategories";
 import ConfirmDialog from "../../../common/ConfirmDialog";
+import TableStatusRows from "../../../common/Table/TableStatusRows";
 
 
 
@@ -67,29 +68,13 @@ const ModeratorCategoriesTable = () => {
                 </TableHeader>
                 <TableBody className="text-xs font-medium text-foreground/80 [&_tr]:h-16">
 
-                    {isLoading && (
-                        <TableRow>
-                            <TableCell colSpan={5} className="text-center text-muted-foreground">
-                                در حال بارگزاری ...
-                            </TableCell>
-                        </TableRow>
-                    )}
-
-                    {!isLoading && error && (
-                        <TableRow>
-                            <TableCell colSpan={5} className="text-center text-destructive">
-                                {error || "خطا در دریافت دسته‌بندی‌ها"}
-                            </TableCell>
-                        </TableRow>
-                    )}
-
-                    {!isLoading && !error && categories.length === 0 && (
-                        <TableRow>
-                            <TableCell colSpan={5} className="text-center text-muted-foreground">
-                                هنوز دسته‌بندی‌ای ثبت نشده
-                            </TableCell>
-                        </TableRow>
-                    )}
+                    <TableStatusRows
+                        colSpan={5}
+                        isLoading={isLoading}
+                        error={error}
+                        isEmpty={categories.length === 0}
+                        emptyText="هنوز دسته‌بندی‌ای ثبت نشده"
+                    />
 
                     {!isLoading &&
                         !error &&
