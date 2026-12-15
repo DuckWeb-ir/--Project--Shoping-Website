@@ -1,139 +1,148 @@
-import { useState } from "react";
-import { BiPencil, BiPlus, BiTrash } from "react-icons/bi";
-import { toast } from "sonner";
-import useCategories from "../../../../../../Hooks/useCategories";
-import useSubCategories from "../../../../../../Hooks/useSubCategories";
-import { removeSubCategory } from "../../../../../../Services/category.service";
-import Confirm from "../../../../../Common/Confirm";
-import Table from "../../../common/Table";
-import TableBody from "../../../common/Table/TableBody";
-import TableCell from "../../../common/Table/TableCell";
-import TableHead from "../../../common/Table/TableHead";
-import TableRow from "../../../common/Table/TableRow";
-import TableToolbar from "../../../common/Table/TableToolbar";
+import useCategories from "@Hooks/useCategories";
+import useSubCategories from "@Hooks/useSubCategories";
+import { removeSubCategory } from "@Services/category.service";
+import { Pencil, Trash2, Plus } from "lucide-react";
+import { Button } from "@/Components/Ui/shadcn/button";
+import { Input } from "@/Components/Ui/shadcn/input";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/Components/Ui/shadcn/table";
+import TableStatusRows from "../../../common/Table/TableStatusRows";
+import ConfirmDialog from "../../../common/ConfirmDialog";
+import useConfirmDelete from "@/Hooks/useConfirmDelete";
 
 const ModeratorSubCategoriesTable = () => {
+
+
+
     const { subCategories, isLoading, refetch, error } = useSubCategories();
     const { categories } = useCategories();
 
-    console.log(" Category: ", categories);
-    console.log(" SubCategory: ", subCategories);
-
-    const [deletingSubCategory, setDeletingSubCategory] = useState(null);
-    const [isDeleting, setIsDeleting] = useState(false);
+    const del = useConfirmDelete({
+        onDelete: (subCategory) => removeSubCategory(subCategory._id),
+        onSuccess: refetch,
+        successMessage: "زیر دسته بندی با موفقیت حذف شد",
+        errorMessage: "خطا در حذف زیر دسته بندی",
+    });
 
     const getParentTitle = (parentId) =>
         categories.find((category) => category._id == parentId)?.title || " - ";
 
-    const handleRemove = async () => {
-        setIsDeleting(true);
-
-        try {
-            await removeSubCategory(deletingSubCategory._id);
-            toast.success("زیردسته‌بندی با موفقیت حذف شد");
-            setDeletingSubCategory(null);
-            refetch();
-        } catch (err) {
-            toast.error(err?.response?.data?.message || "خطا در حذف زیردسته‌بندی");
-        } finally {
-            setIsDeleting(false);
-        }
-    };
 
     return (
-        <>
+
+        <div className="border rounded-2xl overflow-hidden">
+
+            {/* TableToolbar  */}
+            <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
+
+                <h2 className="text-lg font-black text-foreground">
+                    تمامی زیردسته‌بندی
+                </h2>
+
+                <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                    <Input
+                        type="search"
+                        placeholder="جست‌وجوی عنوان یا لینک..."
+                        aria-label="جست‌وجوی زیردسته‌بندی"
+                        className="w-full sm:w-64"
+                    />
+
+                    <Button type="button" >
+                        <Plus aria-hidden="true" />
+                        ایجاد زیردسته‌بندی
+                    </Button>
+                </div>
+
+
+            </div>
+
             <Table>
-                <TableToolbar useFlexBetween>
-                    <div>
-                        <h2 className="font-black text-lg text-zinc-800">
-                            تمامی زیردسته‌بندی‌ها
-                        </h2>
-                    </div>
 
-                    <div className="flex items-center gap-3">
-                        <button className="px-3 hover:opacity-90 flex items-center h-10 rounded-md bg-blue-500 text-white">
-                            <BiPlus />
-                            <span>ایجاد زیردسته‌بندی</span>
-                        </button>
-                    </div>
-                </TableToolbar>
-
-                <TableHead>
-                    <TableRow className="">
-                        <TableCell>عنوان</TableCell>
-                        <TableCell>لینک</TableCell>
-                        <TableCell>دسته‌بندی اصلی</TableCell>
-                        <TableCell>تعداد فیلتر</TableCell>
-                        <TableCell>عملیات</TableCell>
+                <TableHeader className="bg-muted/50">
+                    <TableRow className="hover:bg-transparent">
+                        <TableHead>عنوان</TableHead>
+                        <TableHead>لینک</TableHead>
+                        <TableHead>دسته‌بندی اصلی</TableHead>
+                        <TableHead>تعداد فیلتر</TableHead>
+                        <TableHead className="w-28 text-center">عملیات</TableHead>
                     </TableRow>
-                </TableHead>
+                </TableHeader>
+                <TableBody className="text-xs font-medium text-foreground/80 [&_tr]:h-16">
 
-                <TableBody className="text-zinc-600 *:h-16! font-medium text-xs!">
-                    {isLoading && (
-                        <TableRow>
-                            <TableCell colSpan={3} className="text-center text-zinc-400">
-                                در حال بارگزاری ...
-                            </TableCell>
-                        </TableRow>
-                    )}
-
-                    {!isLoading && error && (
-                        <TableRow>
-                            <TableCell colSpan={3} className="text-center text-red-500">
-                                {error || "خطا در دریافت دسته‌بندی‌ها"}
-                            </TableCell>
-                        </TableRow>
-                    )}
-
-                    {!isLoading && !error && categories.length === 0 && (
-                        <TableRow>
-                            <TableCell colSpan={3} className="text-center text-zinc-400">
-                                هنوز دسته‌بندی‌ای ثبت نشده
-                            </TableCell>
-                        </TableRow>
-                    )}
+                    <TableStatusRows
+                        colSpan={5}
+                        isLoading={isLoading}
+                        error={error}
+                        isEmpty={subCategories.length === 0}
+                        emptyText="هنوز زیر دسته بندای ثبت نشده"
+                    />
 
                     {!isLoading &&
                         !error &&
-                        subCategories.map((subCategory) => {
-                            return (
-                                <TableRow key={subCategory._id}>
-                                    <TableCell>{subCategory.title}</TableCell>
-                                    <TableCell>{subCategory.slug}</TableCell>
-                                    <TableCell>{getParentTitle(subCategory.parent)}</TableCell>
-                                    <TableCell>{subCategory.filters?.length}</TableCell>
+                        subCategories.map((subCategory) => (
+                            <TableRow key={subCategory._id}>
 
-                                    <TableCell>
-                                        <button
-                                            className="text-blue-500 hover:bg-blue-50 p-2 rounded-md"
-                                            title="ویرایش"
-                                        >
-                                            <BiPencil />
-                                        </button>
+                                <TableCell>{subCategory.title}</TableCell>
 
-                                        <button
-                                            className="text-red-500 hover:bg-blue-50 p-2 rounded-md"
-                                            title="حذف"
-                                            onClick={() => setDeletingSubCategory(subCategory)}
-                                        >
-                                            <BiTrash />
-                                        </button>
-                                    </TableCell>
-                                </TableRow>
-                            );
-                        })}
+                                <TableCell>{subCategory.slug}</TableCell>
+
+                                <TableCell>{getParentTitle(subCategory.parent)}</TableCell>
+
+                                <TableCell>{subCategory.filters?.length}</TableCell>
+
+
+                                <TableCell className="text-center">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-primary-500 hover:bg-primary-500/10 hover:text-primary-500"
+                                        title="ویرایش"
+                                        aria-label="ویرایش زیر دسته‌بندی"
+                                        type="button"
+                                    >
+                                        <Pencil />
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                        title="حذف"
+                                        aria-label="حذف زیر دسته‌بندی"
+                                        type="button"
+                                        onClick={() => del.askToDelete(subCategory)}
+                                    >
+                                        <Trash2 />
+                                    </Button>
+                                </TableCell>
+
+                            </TableRow>
+                        ))
+                    }
+
                 </TableBody>
             </Table>
-
-            <Confirm
-                isOpen={!!deletingSubCategory}
-                title="حذف دسته‌بندی"
-                description={`آیا از حذف زیردسته‌بندی ${deletingSubCategory?.title} مطمئن هستید؟`}
-                onConfirm={handleRemove}
-                onCancel={() => setDeletingSubCategory(null)}
-                isLoading={isDeleting}
+            <ConfirmDialog
+                open={!!del.target}
+                onOpenChange={del.cancel}
+                isLoading={del.isDeleting}
+                onConfirm={del.confirm}
+                title="حذف زیر دسته بندی"
+                confirmText="حذف زیر دسته بندی"
+                loadingText="در حال حذف..."
+                description={
+                    <>
+                        آیا از حذف <span className="font-bold text-foreground">{del.target?.title}</span> مطمئن هستید؟
+                        این عملیات قابل بازگشت نیست.
+                    </>
+                }
             />
-        </>
+        </div>
     );
 };
 
