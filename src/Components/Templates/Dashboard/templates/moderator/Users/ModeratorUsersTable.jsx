@@ -1,20 +1,22 @@
 import React, { useState } from 'react'
-
-import Table from "../../../common/Table";
-import TableCell from "../../../common/Table/TableCell";
-import TableRow from "../../../common/Table/TableRow";
-import TableBody from "../../../common/Table/TableBody";
-import TableHead from "../../../common/Table/TableHead";
-import TableToolbar from "../../../common/Table/TableToolbar";
 import useUsers from '../../../../../../Hooks/useUsers';
-import { BiPencil } from 'react-icons/bi';
-import { FaBan } from 'react-icons/fa';
 import { toPersianDate } from '../../../../../../lib/helper/date';
 import { banUser } from '../../../../../../Services/user.service';
-import { toast } from 'sonner';
-import Confirm from '../../../../../Common/Confirm';
 import Pagination from '../../../../../Common/Pagination';
-
+import { Input } from "@/Components/Ui/shadcn/input";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/Components/Ui/shadcn/table";
+import TableStatusRows from '../../../common/Table/TableStatusRows';
+import { Button } from "@/Components/Ui/shadcn/button";
+import { Pencil, Trash2 } from 'lucide-react';
+import ConfirmDialog from '../../../common/ConfirmDialog';
+import useConfirmDelete from '@/Hooks/useConfirmDelete';
 function ModeratorUsersTable() {
 
     // Mapping
@@ -28,109 +30,116 @@ function ModeratorUsersTable() {
 
 
     // Ban User
-    const [banningUser, setBanningUser] = useState(null)
-    const [isBanning, setIsBanning] = useState(false)
 
-    const handleBan = async () => {
-        setIsBanning(true)
-        try {
-            await banUser(banningUser._id)
-            toast.success('بن کاربر با موفقیت انجام شد ')
-            setBanningUser(null)
-            reFetch()
-
-        } catch (error) {
-            toast.error(error?.response?.data.message || "خطا در بن کاربر ")
-        } finally {
-            setIsBanning(false)
-        }
-
-    };
-
+    const del = useConfirmDelete({
+        onDelete: (user) => banUser(user._id),
+        onSuccess: reFetch,
+        successMessage: "کاربر با موفقیت حذف شد",
+        errorMessage: "خطا در حذف کاربر",
+    });
+    console.log("Delete target:", del.target);
     return (
-        <div>
+        <div className="border rounded-2xl overflow-hidden">
+            {/* TableToolbar  */}
+            <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
+
+                <h2 className="text-lg font-black text-foreground">
+                    تمامی کاربران
+                </h2>
+
+                <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                    <Input
+                        type="search"
+                        placeholder="جست‌وجوی عنوان یا لینک..."
+                        aria-label="جست‌وجوی کاربران"
+                        className="w-full sm:w-64"
+                    />
+
+                </div>
+
+
+            </div>
+
             <Table>
-                <TableToolbar useFlexBetween>
-                    {/* title */}
-                    <div>
-                        <h2 className="font-black text-lg text-zinc-800">تمامی محصولات</h2>
-                    </div>
-                </TableToolbar>
 
-                <TableHead>
-                    <TableRow className="">
-                        <TableCell>نام</TableCell>
-                        <TableCell>نقش</TableCell>
-                        <TableCell>شماره تلفن</TableCell>
-                        <TableCell>آدرس</TableCell>
-                        <TableCell>کد ملی </TableCell>
-                        <TableCell>تاریخ ثبت نام</TableCell>
-                        <TableCell>عملیات</TableCell>
+                <TableHeader className="bg-muted/50">
+                    <TableRow className="hover:bg-transparent">
+                        <TableHead>نام</TableHead>
+                        <TableHead>نقش</TableHead>
+                        <TableHead>شماره تلفن</TableHead>
+                        <TableHead>آدرس</TableHead>
+                        <TableHead>کد ملی </TableHead>
+                        <TableHead>تاریخ ثبت نام</TableHead>
+                        <TableHead className="w-28 text-center">عملیات</TableHead>
                     </TableRow>
-                </TableHead>
+                </TableHeader>
 
-                <TableBody className="text-zinc-600 *:h-16! font-medium text-xs!">
+                <TableBody className="text-xs font-medium text-foreground/80 [&_tr]:h-16">
 
-                    {isLoading && (
-                        <TableRow>
-                            <TableCell colSpan={3} className="text-center text-zinc-400">
-                                در حال بارگزاری ...
-                            </TableCell>
-                        </TableRow>
-                    )}
-                    {!isLoading && error && (
-                        <TableRow>
-                            <TableCell colSpan={3} className="text-center text-red-400">
-                                {error || "خطا در دریافت اطلاعات کاربران"}
-                            </TableCell>
-                        </TableRow>
-                    )}
-                    {!isLoading && !error && users.length === 0 && (
-                        <TableRow>
-                            <TableCell colSpan={3} className="text-center text-zinc-400">
-                                هنوز کاربری ثبت نشده
-                            </TableCell>
-                        </TableRow>
-                    )}
-                    {!isLoading && !error && users.map((user) => {
-                        return (
-                            <TableRow key={user._id}>
-                                <TableCell>{user.name || "ثبت نشده"}</TableCell>
-                                <TableCell> {user.roles.map((role) => roleLabels[role]).join(" - ")} </TableCell>
-                                <TableCell> {user.phone} </TableCell>
-                                <TableCell> {user.addresses[0] || "ثبت نشده"} </TableCell>
-                                <TableCell> {user.nationalCode || "ثبت نشده"} </TableCell>
-                                <TableCell>{toPersianDate(user.createdAt)}</TableCell>
-                                <TableCell>
-                                    <button
-                                        className="text-blue-500 hover:bg-blue-50 p-2 rounded-md"
-                                        title="ویرایش"
-                                    >
-                                        <BiPencil />
-                                    </button>
+                    <TableStatusRows
+                        colSpan={7}
+                        isLoading={isLoading}
+                        error={error}
+                        isEmpty={users.length === 0}
+                        emptyText="هنوز کاربری ثبت نشده"
+                    />
 
-                                    <button
-                                        className="text-red-500 hover:bg-blue-50 p-2 rounded-md"
-                                        title="حذف"
-                                        onClick={() => setBanningUser(user)}
-                                    >
-                                        <FaBan />
-                                    </button>
-                                </TableCell>
-                            </TableRow>
-                        );
-                    })}
+                    {!isLoading &&
+                        !error &&
+                        users.map((user) => {
+                            return (
+                                <TableRow key={user._id}>
+                                    <TableCell>{user.name || "ثبت نشده"}</TableCell>
+                                    <TableCell> {user.roles.map((role) => roleLabels[role]).join(" - ")} </TableCell>
+                                    <TableCell> {user.phone} </TableCell>
+                                    <TableCell> {user.addresses[0] || "ثبت نشده"} </TableCell>
+                                    <TableCell> {user.nationalCode || "ثبت نشده"} </TableCell>
+                                    <TableCell>{toPersianDate(user.createdAt)}</TableCell>
+                                    <TableCell className="text-center">
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            className="text-primary-500 hover:bg-primary-500/10 hover:text-primary-500"
+                                            title="ویرایش"
+                                            aria-label="ویرایش کاربر"
+                                            type="button"
+                                        >
+                                            <Pencil />
+                                        </Button>
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                            title="حذف"
+                                            aria-label="بن کاربر"
+                                            type="button"
+                                            onClick={() => del.askToDelete(user)}
+                                        >
+                                            <Trash2 />
+                                        </Button>
+                                    </TableCell>
+                                </TableRow>
+                            );
+                        })}
                 </TableBody>
             </Table>
             {/* pagination  */}
-            <Pagination pagination={pagination} page={page} setPage={setPage}/>
-            <Confirm
-                isOpen={!!banningUser}
-                title="بن کاربر"
-                description={`آیا از مسدود کردن کاربر ${banningUser?.name} مطمئن هستید؟ این عمل غیر قابل بازگشت است`}
-                onConfirm={handleBan}
-                onCancel={() => setBanningUser(null)}
-                isLoading={isBanning}
+            <Pagination pagination={pagination} page={page} setPage={setPage} />
+
+            <ConfirmDialog
+                open={!!del.target}
+                onOpenChange={del.cancel}
+                isLoading={del.isDeleting}
+                onConfirm={del.confirm}
+                title="مسدود کردن کاربر"
+                confirmText="مسدودکردن کاربر"
+                loadingText="در حال بن شدن..."
+                description={
+                    <>
+                        آیا از مسدود شدن <span className="font-bold text-foreground">{del.target?.name || del.target?.phone}</span> مطمئن هستید؟
+                        این عملیات قابل بازگشت است.
+                    </>
+                }
             />
 
         </div>

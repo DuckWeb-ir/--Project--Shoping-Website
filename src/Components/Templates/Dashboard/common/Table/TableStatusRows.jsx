@@ -18,14 +18,14 @@ const TableStatusRows = ({
     emptyText = "موردی ثبت نشده",
 }) => {
     if (isLoading) {
-        return <StatusRow colSpan={colSpan} className="text-muted-foreground">{loadingText}</StatusRow>;
+        return <StatusRow colSpan={colSpan} className="text-muted-foreground text-lg font-bold">{loadingText}</StatusRow>;
     }
     if (error) {
         const message = typeof error === "string" ? error : error?.message;
-        return <StatusRow colSpan={colSpan} className="text-destructive">{message || errorText}</StatusRow>;
+        return <StatusRow colSpan={colSpan} className="text-destructive text-lg font-bold">{message || errorText} !</StatusRow>;
     }
     if (isEmpty) {
-        return <StatusRow colSpan={colSpan} className="text-muted-foreground">{emptyText}</StatusRow>;
+        return <StatusRow colSpan={colSpan} className="text-muted-foreground text-lg font-bold">{emptyText}</StatusRow>;
     }
     return null;
 };
