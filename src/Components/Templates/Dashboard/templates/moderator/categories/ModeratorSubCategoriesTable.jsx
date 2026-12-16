@@ -1,6 +1,6 @@
-import useCategories from "@Hooks/useCategories";
-import useSubCategories from "@Hooks/useSubCategories";
-import { removeSubCategory } from "@Services/category.service";
+import useCategories from "@/Hooks/useCategories";
+import useSubCategories from "@/Hooks/useSubCategories";
+import { removeSubCategory } from "@/Services/category.service";
 import { Pencil, Trash2, Plus } from "lucide-react";
 import { Button } from "@/Components/Ui/shadcn/button";
 import { Input } from "@/Components/Ui/shadcn/input";

@@ -1,19 +1,24 @@
-import Table from "../../../common/Table";
-import TableCell from "../../../common/Table/TableCell";
-import TableRow from "../../../common/Table/TableRow";
 
 import { useState } from "react";
-import { BiPencil, BiPlus, BiTrash } from "react-icons/bi";
 import ProductDrawer from "../../../common/ProductDrawer";
-import TableBody from "../../../common/Table/TableBody";
-import TableHead from "../../../common/Table/TableHead";
-import TableToolbar from "../../../common/Table/TableToolbar";
 import useProduct from "../../../../../../Hooks/useProduct";
 import { formatPrice, getDisplayPrice } from "../../../../../../lib/helper/price";
-import Confirm from "../../../../../Common/Confirm";
 import { removeProducts } from "../../../../../../Services/Product.service";
-import { toast } from "sonner";
 import Pagination from "../../../../../Common/Pagination";
+import { Pencil, Trash2, Plus } from "lucide-react";
+import { Button } from "@/Components/Ui/shadcn/button";
+import { Input } from "@/Components/Ui/shadcn/input";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/Components/Ui/shadcn/table";
+import TableStatusRows from "../../../common/Table/TableStatusRows";
+import useConfirmDelete from "@/Hooks/useConfirmDelete";
+import ConfirmDialog from "../../../common/ConfirmDialog";
 
 const ModeratorProductsTable = () => {
     const [isDrawerShow, setIsDrawerShow] = useState(false);
@@ -21,133 +26,132 @@ const ModeratorProductsTable = () => {
 
     const { products, pagination, page, setPage, isLoading, error, reFetch } = useProduct();
 
-
-    // remove Product
-    const [deletingProduct, setDeletingProduct] = useState(null)
-    const [isDeleting, setIsDeleting] = useState(false)
-
-    const handleRemove = async () => {
-        setIsDeleting(true)
-        try {
-            await removeProducts(deletingProduct._id)
-            toast.success('حذف با موفقیت انجام شد ')
-            setDeletingProduct(null)
-            reFetch()
-
-        } catch (error) {
-            toast.error(error?.response?.data.message || "خطا در حذف محصول ")
-        } finally {
-            setIsDeleting(false)
-        }
-
-    };
+    const del = useConfirmDelete({
+        onDelete: (product) => removeProducts(product._id),
+        onSuccess: reFetch,
+        successMessage: "محصول با موفقیت حذف شد",
+        errorMessage: "خطا در حذف محصول  ",
+    });
 
 
     return (
-        <>
-            {/* table + toggleDrawer */}
-            <Table>
-                <TableToolbar useFlexBetween>
-                    {/* title */}
-                    <div>
-                        <h2 className="font-black text-lg text-zinc-800">تمامی محصولات</h2>
-                    </div>
-                    {/* btn */}
-                    <div className="flex items-center gap-3">
-                        <button
-                            onClick={toggleDrawer}
-                            className="px-3 hover:opacity-90 flex items-center h-10 rounded-md bg-blue-500 text-white"
-                        >
-                            <BiPlus />
-                            <span>ایجاد محصول</span>
-                        </button>
-                    </div>
-                </TableToolbar>
 
-                <TableHead>
-                    <TableRow className="">
-                        <TableCell>شناسه</TableCell>
-                        <TableCell>عنوان</TableCell>
-                        <TableCell>مبلغ</TableCell>
-                        <TableCell>عملیات</TableCell>
+
+        <div className="border rounded-2xl overflow-hidden">
+            {/* TableToolbar  */}
+            <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
+
+                <h2 className="text-lg font-black text-foreground">
+                    تمامی محصولات
+                </h2>
+
+                <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                    <Input
+                        type="search"
+                        placeholder="جست‌وجوی عنوان یا لینک..."
+                        aria-label="جست‌وجوی محصول"
+                        className="w-full sm:w-64"
+                    />
+
+                    <Button
+                        type="button"
+                        onClick={toggleDrawer}
+
+                    >
+                        <Plus aria-hidden="true" />
+                        ایجاد محصول
+                    </Button>
+                </div>
+            </div>
+            <Table>
+
+                <TableHeader className="bg-muted/50">
+                    <TableRow className="hover:bg-transparent">
+                        <TableHead>شناسه</TableHead>
+                        <TableHead>عنوان</TableHead>
+                        <TableHead>مبلغ</TableHead>
+                        <TableHead className="w-28 text-center">عملیات</TableHead>
                     </TableRow>
-                </TableHead>
+                </TableHeader>
 
                 <TableBody className="text-zinc-600 *:h-16! font-medium text-xs!">
 
-                    {isLoading && (
-                        <TableRow>
-                            <TableCell colSpan={3} className="text-center text-zinc-400">
-                                در حال بارگزاری ...
-                            </TableCell>
-                        </TableRow>
-                    )}
-                    {!isLoading && error && (
-                        <TableRow>
-                            <TableCell colSpan={3} className="text-center text-red-400">
-                                {error || "خطا در دریافت محصولات"}
-                            </TableCell>
-                        </TableRow>
-                    )}
-                    {!isLoading && !error && products.length === 0 && (
-                        <TableRow>
-                            <TableCell colSpan={3} className="text-center text-zinc-400">
-                                هنوز محصولی ثبت نشده
-                            </TableCell>
-                        </TableRow>
-                    )}
-                    {!isLoading && !error && products.map((product) => {
+                    <TableStatusRows
+                        colSpan={4}
+                        isLoading={isLoading}
+                        error={error}
+                        isEmpty={products.length === 0}
+                        emptyText="هنوز محصولی ثبت نشده"
+                    />
 
-                        const { price, hasMultipleSellers } = getDisplayPrice(product.sellers,);
+                    {!isLoading &&
+                        !error &&
+                        products.map((product) => {
 
-                        return (
-                            <TableRow key={product._id}>
-                                <TableCell>{product.shortIdentifier}</TableCell>
-                                <TableCell>{product.name}</TableCell>
-                                <TableCell>
-                                    <>
-                                        {formatPrice(price)} تومان{" "}
-                                        {hasMultipleSellers && "(بیش از یک فروشنده)"}
-                                    </>
-                                </TableCell>
-                                <TableCell>
-                                    <button
-                                        className="text-blue-500 hover:bg-blue-50 p-2 rounded-md"
-                                        title="ویرایش"
-                                    >
-                                        <BiPencil />
-                                    </button>
+                            const { price, hasMultipleSellers } = getDisplayPrice(product.sellers);
 
-                                    <button
-                                        className="text-red-500 hover:bg-blue-50 p-2 rounded-md"
-                                        title="حذف"
-                                        onClick={() => setDeletingProduct(product)}
-                                    >
-                                        <BiTrash />
-                                    </button>
-                                </TableCell>
-                            </TableRow>
-                        );
-                    })}
+                            return (
+                                <TableRow key={product._id}>
+                                    <TableCell>{product.shortIdentifier}</TableCell>
+                                    <TableCell>{product.name}</TableCell>
+                                    <TableCell>
+                                        <>
+                                            {formatPrice(price)} تومان{" "}
+                                            {hasMultipleSellers && "(بیش از یک فروشنده)"}
+                                        </>
+                                    </TableCell>
+                                    <TableCell className="text-center">
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            className="text-primary-500 hover:bg-primary-500/10 hover:text-primary-500"
+                                            title="ویرایش"
+                                            aria-label="ویرایش محصول"
+                                            type="button"
+                                        >
+                                            <Pencil />
+                                        </Button>
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                            title="حذف"
+                                            aria-label="حذف محصول"
+                                            type="button"
+                                            onClick={() => del.askToDelete(product)}
+                                        >
+                                            <Trash2 />
+                                        </Button>
+                                    </TableCell>
+                                </TableRow>
+                            );
+                        })}
                 </TableBody>
             </Table>
 
             {/* pagination  */}
             <Pagination pagination={pagination} page={page} setPage={setPage} />
 
-            <Confirm
-                isOpen={!!deletingProduct}
+            <ConfirmDialog
+                open={!!del.target}
+                onOpenChange={del.cancel}
+                isLoading={del.isDeleting}
+                onConfirm={del.confirm}
                 title="حذف محصول"
-                description={`آیا از حذف محصول ${deletingProduct?.name} مطمئن هستید؟ این عمل غیر قابل بازگشت است`}
-                onConfirm={handleRemove}
-                onCancel={() => setDeletingProduct(null)}
-                isLoading={isDeleting}
+                confirmText="حذف محصول"
+                loadingText="در حال حذف..."
+                description={
+                    <>
+                        آیا از حذف <span className="font-bold text-foreground">{del.target?.name}</span> مطمئن هستید؟
+                        این عملیات قابل بازگشت نیست.
+                    </>
+                }
             />
 
 
             {isDrawerShow && <ProductDrawer isOpen={isDrawerShow} onToggle={toggleDrawer} />}
 
-        </>
+        </div>
     );
 };
 
