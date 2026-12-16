@@ -4,7 +4,6 @@ import ProductDrawer from "../../../common/ProductDrawer";
 import useProduct from "../../../../../../Hooks/useProduct";
 import { formatPrice, getDisplayPrice } from "../../../../../../lib/helper/price";
 import { removeProducts } from "../../../../../../Services/Product.service";
-import Pagination from "../../../../../Common/Pagination";
 import { Pencil, Trash2, Plus } from "lucide-react";
 import { Button } from "@/Components/Ui/shadcn/button";
 import { Input } from "@/Components/Ui/shadcn/input";
@@ -19,15 +18,16 @@ import {
 import TableStatusRows from "../../../common/Table/TableStatusRows";
 import useConfirmDelete from "@/Hooks/useConfirmAction";
 import ConfirmDialog from "../../../common/ConfirmDialog";
+import TablePagination from "../../../common/Table/TablePagination";
 
 const ModeratorProductsTable = () => {
     const [isDrawerShow, setIsDrawerShow] = useState(false);
     const toggleDrawer = () => setIsDrawerShow((prev) => !prev);
 
-    const { products, pagination, page, setPage, isLoading, error, reFetch } = useProduct();
+    const { products, pagination, page, setPage, paginationLimit, setPaginationLimit, isLoading, error, reFetch } = useProduct();
 
     const del = useConfirmDelete({
-        onDelete: (product) => removeProducts(product._id),
+        onAction: (product) => removeProducts(product._id),
         onSuccess: reFetch,
         successMessage: "محصول با موفقیت حذف شد",
         errorMessage: "خطا در حذف محصول  ",
@@ -126,16 +126,26 @@ const ModeratorProductsTable = () => {
                                 </TableRow>
                             );
                         })}
+
+                    {!isLoading && !error &&
+                        <TableRow >
+                            <TableCell colSpan={7}>
+                                <TablePagination
+                                    pagination={pagination}
+                                    setPage={setPage}
+                                    paginationLimit={paginationLimit}
+                                    setPaginationLimit={setPaginationLimit}
+                                />
+                            </TableCell>
+                        </TableRow>
+                    }
                 </TableBody>
             </Table>
-
-            {/* pagination  */}
-            <Pagination pagination={pagination} page={page} setPage={setPage} />
 
             <ConfirmDialog
                 open={!!del.target}
                 onOpenChange={del.cancel}
-                isLoading={del.isDeleting}
+                isLoading={del.isProcessing}
                 onConfirm={del.confirm}
                 title="حذف محصول"
                 confirmText="حذف محصول"

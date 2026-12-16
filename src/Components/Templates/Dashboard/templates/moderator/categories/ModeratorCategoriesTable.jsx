@@ -22,7 +22,7 @@ const ModeratorCategoriesTable = () => {
     const { categories, isLoading, error, refetch } = useCategories();
 
     const del = useConfirmDelete({
-        onDelete: (category) => removeCategory(category._id),
+        onAction: (category) => removeCategory(category._id),
         onSuccess: refetch,
         successMessage: "دسته‌بندی با موفقیت حذف شد",
         errorMessage: "خطا در حذف دسته‌بندی",
@@ -124,7 +124,7 @@ const ModeratorCategoriesTable = () => {
             <ConfirmDialog
                 open={!!del.target}
                 onOpenChange={del.cancel}
-                isLoading={del.isDeleting}
+                isLoading={del.isProcessing}
                 onConfirm={del.confirm}
                 title="حذف دسته‌بندی"
                 confirmText="حذف دسته‌بندی"

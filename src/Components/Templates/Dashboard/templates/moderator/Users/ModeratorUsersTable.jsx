@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import useUsers from '../../../../../../Hooks/useUsers';
 import { toPersianDate } from '../../../../../../lib/helper/date';
 import { banUser } from '../../../../../../Services/user.service';
-import Pagination from '../../../../../Common/Pagination';
 import { Input } from "@/Components/Ui/shadcn/input";
 import {
     Table,
@@ -38,7 +37,6 @@ function ModeratorUsersTable() {
         successMessage: "کاربر با موفقیت مسدود شد",
         errorMessage: "خطا در مسدود کردن کاربر",
     });
-    console.log("Delete target:", ban.target);
     return (
         <>
 
@@ -147,7 +145,7 @@ function ModeratorUsersTable() {
             <ConfirmDialog
                 open={!!ban.target}
                 onOpenChange={ban.cancel}
-                isLoading={ban.isDeleting}
+                isLoading={ban.isProcessing}
                 onConfirm={ban.confirm}
                 title="مسدود کردن کاربر"
                 confirmText="مسدودکردن کاربر"

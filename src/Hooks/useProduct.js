@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react"
 import { getAllProducts } from "../Services/Product.service"
 
-const useProduct = (limit = 10) => {
+const useProduct = () => {
 
     const [products, setProducts] = useState([])
     const [pagination, setPagination] = useState(null)
     const [page, setPage] = useState(1)
+    const [paginationLimit, setPaginationLimit] = useState(10)
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState(null)
 
@@ -14,7 +15,7 @@ const useProduct = (limit = 10) => {
         setIsLoading(true)
         setError(null)
         try {
-            const res = await getAllProducts({ page, limit })
+            const res = await getAllProducts({ page, limit: paginationLimit })
             setProducts(res?.data?.products || []);
             setPagination(res?.data?.pagination || null);
         } catch (error) {
@@ -26,16 +27,18 @@ const useProduct = (limit = 10) => {
 
     useEffect(() => {
         fetchProduct()
-    }, [page, limit])
+    }, [page, paginationLimit])
 
     return {
         products,
         pagination,
         page,
         setPage,
+        paginationLimit,
+        setPaginationLimit,
         isLoading,
         error,
-        reFetch : fetchProduct
+        reFetch: fetchProduct
     }
 
 }

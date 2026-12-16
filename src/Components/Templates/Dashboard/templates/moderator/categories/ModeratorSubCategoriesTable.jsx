@@ -24,7 +24,7 @@ const ModeratorSubCategoriesTable = () => {
     const { categories } = useCategories();
 
     const del = useConfirmDelete({
-        onDelete: (subCategory) => removeSubCategory(subCategory._id),
+        onAction: (subCategory) => removeSubCategory(subCategory._id),
         onSuccess: refetch,
         successMessage: "زیر دسته بندی با موفقیت حذف شد",
         errorMessage: "خطا در حذف زیر دسته بندی",
@@ -130,7 +130,7 @@ const ModeratorSubCategoriesTable = () => {
             <ConfirmDialog
                 open={!!del.target}
                 onOpenChange={del.cancel}
-                isLoading={del.isDeleting}
+                isLoading={del.isProcessing}
                 onConfirm={del.confirm}
                 title="حذف زیر دسته بندی"
                 confirmText="حذف زیر دسته بندی"
