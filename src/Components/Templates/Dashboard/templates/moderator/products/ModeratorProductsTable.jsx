@@ -17,7 +17,7 @@ import {
     TableRow,
 } from "@/Components/Ui/shadcn/table";
 import TableStatusRows from "../../../common/Table/TableStatusRows";
-import useConfirmDelete from "@/Hooks/useConfirmDelete";
+import useConfirmDelete from "@/Hooks/useConfirmAction";
 import ConfirmDialog from "../../../common/ConfirmDialog";
 
 const ModeratorProductsTable = () => {
@@ -118,7 +118,7 @@ const ModeratorProductsTable = () => {
                                             title="حذف"
                                             aria-label="حذف محصول"
                                             type="button"
-                                            onClick={() => del.askToDelete(product)}
+                                            onClick={() => del.askToAction(product)}
                                         >
                                             <Trash2 />
                                         </Button>

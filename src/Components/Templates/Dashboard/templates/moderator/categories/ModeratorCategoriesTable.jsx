@@ -10,7 +10,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/Components/Ui/shadcn/table";
-import useConfirmDelete from "@/Hooks/useConfirmDelete";
+import useConfirmDelete from "@/Hooks/useConfirmAction";
 import useCategories from "@/Hooks/useCategories";
 import ConfirmDialog from "../../../common/ConfirmDialog";
 import TableStatusRows from "../../../common/Table/TableStatusRows";
@@ -107,7 +107,7 @@ const ModeratorCategoriesTable = () => {
                                         title="حذف"
                                         aria-label="حذف دسته‌بندی"
                                         type="button"
-                                        onClick={() => del.askToDelete(category)}
+                                        onClick={() => del.askToAction(category)}
                                     >
                                         <Trash2 />
                                     </Button>

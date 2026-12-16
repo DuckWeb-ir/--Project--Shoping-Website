@@ -14,9 +14,9 @@ import {
 } from "@/Components/Ui/shadcn/table";
 import TableStatusRows from '../../../common/Table/TableStatusRows';
 import { Button } from "@/Components/Ui/shadcn/button";
-import { Pencil, Trash2 } from 'lucide-react';
+import { Pencil, Trash2, UserRoundX } from 'lucide-react';
 import ConfirmDialog from '../../../common/ConfirmDialog';
-import useConfirmDelete from '@/Hooks/useConfirmDelete';
+import useConfirmBan from '@/Hooks/useConfirmAction';
 function ModeratorUsersTable() {
 
     // Mapping
@@ -31,13 +31,13 @@ function ModeratorUsersTable() {
 
     // Ban User
 
-    const del = useConfirmDelete({
-        onDelete: (user) => banUser(user._id),
+    const ban = useConfirmBan({
+        onAction: (user) => banUser(user._id),
         onSuccess: reFetch,
-        successMessage: "کاربر با موفقیت حذف شد",
-        errorMessage: "خطا در حذف کاربر",
+        successMessage: "کاربر با موفقیت مسدود شد",
+        errorMessage: "خطا در مسدود کردن کاربر",
     });
-    console.log("Delete target:", del.target);
+    console.log("Delete target:", ban.target);
     return (
         <div className="border rounded-2xl overflow-hidden">
             {/* TableToolbar  */}
@@ -113,9 +113,9 @@ function ModeratorUsersTable() {
                                             title="حذف"
                                             aria-label="بن کاربر"
                                             type="button"
-                                            onClick={() => del.askToDelete(user)}
+                                            onClick={() => ban.askToAction(user)}
                                         >
-                                            <Trash2 />
+                                            <UserRoundX />
                                         </Button>
                                     </TableCell>
                                 </TableRow>
@@ -127,16 +127,16 @@ function ModeratorUsersTable() {
             <Pagination pagination={pagination} page={page} setPage={setPage} />
 
             <ConfirmDialog
-                open={!!del.target}
-                onOpenChange={del.cancel}
-                isLoading={del.isDeleting}
-                onConfirm={del.confirm}
+                open={!!ban.target}
+                onOpenChange={ban.cancel}
+                isLoading={ban.isDeleting}
+                onConfirm={ban.confirm}
                 title="مسدود کردن کاربر"
                 confirmText="مسدودکردن کاربر"
                 loadingText="در حال بن شدن..."
                 description={
                     <>
-                        آیا از مسدود شدن <span className="font-bold text-foreground">{del.target?.name || del.target?.phone}</span> مطمئن هستید؟
+                        آیا از مسدود شدن <span className="font-bold text-foreground">{ban.target?.name || ban.target?.phone}</span> مطمئن هستید؟
                         این عملیات قابل بازگشت است.
                     </>
                 }
