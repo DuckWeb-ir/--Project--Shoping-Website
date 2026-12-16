@@ -2,7 +2,7 @@ import React from 'react'
 
 function Pagination({ pagination, page, setPage }) {
     return (pagination && pagination.totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 mt-4">
+        <div className="flex items-center justify-center gap-2 ">
             <button
                 className="px-3 py-1 rounded-md primary-border text-sm disabled:opacity-40"
                 disabled={page <= 1}
