@@ -19,10 +19,14 @@ import TableStatusRows from "../../../common/Table/TableStatusRows";
 import useConfirmDelete from "@/Hooks/useConfirmAction";
 import ConfirmDialog from "../../../common/ConfirmDialog";
 import TablePagination from "../../../common/Table/TablePagination";
+import ShDrower from "../../../common/Drawer/ShDrower";
+import ShProductDrawer from "../../../common/ShProductDrower";
 
 const ModeratorProductsTable = () => {
     const [isDrawerShow, setIsDrawerShow] = useState(false);
+    const [shisDrawerShow, setshIsDrawerShow] = useState(false);
     const toggleDrawer = () => setIsDrawerShow((prev) => !prev);
+    const shtoggleDrawer = () => setshIsDrawerShow((prev) => !prev);
 
     const { products, pagination, page, setPage, paginationLimit, setPaginationLimit, isLoading, error, reFetch } = useProduct();
 
@@ -60,6 +64,14 @@ const ModeratorProductsTable = () => {
                     >
                         <Plus aria-hidden="true" />
                         ایجاد محصول
+                    </Button>
+                    <Button
+                        type="button"
+                        onClick={shtoggleDrawer}
+
+                    >
+                        <Plus aria-hidden="true" />
+                        ایجاد ل
                     </Button>
                 </div>
             </div>
@@ -129,7 +141,7 @@ const ModeratorProductsTable = () => {
 
                     {!isLoading && !error &&
                         <TableRow >
-                            <TableCell colSpan={7}>
+                            <TableCell colSpan={4}>
                                 <TablePagination
                                     pagination={pagination}
                                     setPage={setPage}
@@ -160,7 +172,7 @@ const ModeratorProductsTable = () => {
 
 
             {isDrawerShow && <ProductDrawer isOpen={isDrawerShow} onToggle={toggleDrawer} />}
-
+            <ShProductDrawer open={shisDrawerShow} onOpenChange={setshIsDrawerShow} />
         </div>
     );
 };

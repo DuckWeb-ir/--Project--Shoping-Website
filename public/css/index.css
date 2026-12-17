@@ -380,3 +380,52 @@ body {
         @apply font-sans;
     }
 }
+
+/* =========================
+   Scrollbar (shadcn colors)
+   ========================= */
+
+:root {
+    color-scheme: light;
+    --scrollbar-thumb: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+    --scrollbar-thumb-hover: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+
+.dark {
+    color-scheme: dark;
+    --scrollbar-thumb: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+    --scrollbar-thumb-hover: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+
+/* اسکرول صفحه */
+html {
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--scrollbar-thumb) var(--background);
+}
+
+html.dark {
+    background-color: var(--background);
+}
+
+/* اسکرول داخل دراور و بخش‌های دیگر */
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* مرورگرهایی که scrollbar-color ندارند */
+@supports not (scrollbar-color: auto) {
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        border-radius: 9999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: var(--scrollbar-thumb-hover);
+    }
+}
