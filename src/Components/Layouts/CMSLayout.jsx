@@ -9,29 +9,32 @@ import {
 import { TooltipProvider } from "@/Components/Ui/shadcn/tooltip";
 import DashboardSidebar from "@/Components/Templates/Dashboard/common/Layout/DashboardSidebar";
 import DashboardHeader from "@/Components/Templates/Dashboard/common/Layout/DashboardHeader";
+import { ThemeProvider } from "../Templates/Dashboard/common/ThemeProvider";
 
 const CMSLayout = () => {
     return (
         <AuthProvider>
-            <Toaster position="top-right" richColors toastOptions={{
-                style: {
-                    fontFamily: "YekanBakh",
-                    fontWeight: 500,
-                }
-            }} />
-            <DirectionProvider direction="rtl">
-                <TooltipProvider>
-                    <SidebarProvider>
-                        <DashboardSidebar />
-                        <SidebarInset className="">
-                            <DashboardHeader />
-                            <section id="content" className="p-4">
-                                <Outlet />
-                            </section>
-                        </SidebarInset>
-                    </SidebarProvider>
-                </TooltipProvider>
-            </DirectionProvider>
+            <ThemeProvider >
+                <Toaster position="top-right" richColors toastOptions={{
+                    style: {
+                        fontFamily: "YekanBakh",
+                        fontWeight: 500,
+                    }
+                }} />
+                <DirectionProvider direction="rtl">
+                    <TooltipProvider>
+                        <SidebarProvider>
+                            <DashboardSidebar />
+                            <SidebarInset className="text-foreground">
+                                <DashboardHeader />
+                                <section id="content" className="p-4">
+                                    <Outlet />
+                                </section>
+                            </SidebarInset>
+                        </SidebarProvider>
+                    </TooltipProvider>
+                </DirectionProvider>
+            </ThemeProvider>
         </AuthProvider>
     );
 };

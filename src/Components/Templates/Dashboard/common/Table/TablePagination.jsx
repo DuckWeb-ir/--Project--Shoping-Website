@@ -54,7 +54,7 @@ function TablePagination({ pagination, setPage, paginationLimit, setPaginationLi
                         />
                     </PaginationItem>
 
-                    <span className="text-sm text-zinc-500">
+                    <span className="text-sm text-muted-foreground">
                         صفحه {pagination?.page} از {pagination?.totalPages}
                     </span>
                     {/* next btn */}

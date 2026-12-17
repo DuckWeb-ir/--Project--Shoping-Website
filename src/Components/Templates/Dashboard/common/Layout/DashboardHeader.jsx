@@ -10,6 +10,7 @@ import {
 import { Separator } from "@/Components/Ui/shadcn/separator";
 import { SidebarTrigger } from "@/Components/Ui/shadcn/sidebar";
 import { moderatorNav } from "./navigation";
+import ModeToggle from "./ModeToggle";
 
 const DashboardHeader = () => {
     const { pathname } = useLocation();
@@ -19,8 +20,8 @@ const DashboardHeader = () => {
     );
 
     return (
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b bg-background px-4">
-            <SidebarTrigger className="-ms-1" />
+        <header className="flex h-16 shrink-0 items-center gap-2 border-b bg-background px-4 text-foreground">
+            <SidebarTrigger className="-ms-1 " />
             <Separator orientation="vertical" className="me-2 self-center! data-[orientation=vertical]:h-6" />
             <Breadcrumb>
                 <BreadcrumbList>
@@ -35,6 +36,7 @@ const DashboardHeader = () => {
                     </BreadcrumbItem>
                 </BreadcrumbList>
             </Breadcrumb>
+            <ModeToggle className="ms-auto" />
         </header>
     );
 };

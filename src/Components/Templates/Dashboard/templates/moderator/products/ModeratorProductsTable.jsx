@@ -74,7 +74,7 @@ const ModeratorProductsTable = () => {
                     </TableRow>
                 </TableHeader>
 
-                <TableBody className="text-zinc-600 *:h-16! font-medium text-xs!">
+                <TableBody className="text-foreground/80 *:h-16! font-medium text-xs!">
 
                     <TableStatusRows
                         colSpan={4}
