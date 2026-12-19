@@ -106,7 +106,7 @@ const SellerFields = ({ sellers, onAdd, onChange, onRemove }) => (
                 />
                 <Input
                     type="number"
-                    min="0"
+                    min="1"
                     placeholder="موجودی"
                     aria-label="موجودی"
                     className="w-1/4"

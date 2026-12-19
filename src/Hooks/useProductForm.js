@@ -1,36 +1,34 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 const emptySeller = {
     id: "",
     price: "",
-    stock: 0,
+    stock: 1,
 };
 
 const emptyPair = {
     key: "",
-    value: ""
+    value: "",
 };
 
+const createInitialForm = () => ({
+    name: "",
+    slug: "",
+    description: "",
+    images: [],
+    sellers: [{ ...emptySeller }],
+    filterValues: [{ ...emptyPair }],
+    customFields: [{ ...emptyPair }],
+});
+
 const useProductForm = () => {
-
-
-    const [form, setForm] = useState({
-        name: "",
-        slug: "",
-        description: "",
-        images: [],
-        sellers: [{ ...emptySeller }],
-        filterValues: [{ ...emptyPair }],
-        customFields: [{ ...emptyPair }],
-    });
+    const [form, setForm] = useState(createInitialForm);
 
     const [selectedCategory, setSelectedCategory] = useState(null);
 
-
     const setField = (name, value) => {
-        
         setForm((prev) => ({ ...prev, [name]: value }));
-    }
+    };
 
     const handleCategoryChange = (category) => {
         setSelectedCategory(category);
@@ -126,19 +124,10 @@ const useProductForm = () => {
         return formData;
     };
 
-    const resetForm = () => {
-        setForm({
-            name: "",
-            slug: "",
-            description: "",
-            images: [],
-            sellers: [{ ...emptySeller }],
-            filterValues: [{ ...emptyPair }],
-            customFields: [{ ...emptyPair }],
-        });
-
+    const resetForm = useCallback(() => {
+        setForm(createInitialForm());
         setSelectedCategory(null);
-    };
+    }, []);
 
     return {
         form,

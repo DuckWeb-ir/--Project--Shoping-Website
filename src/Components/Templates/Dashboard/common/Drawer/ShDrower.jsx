@@ -1,5 +1,3 @@
-"use client"
-
 import {
     Drawer,
     DrawerClose,
@@ -16,10 +14,12 @@ import { useIsMobile } from "@/Hooks/shadcn/use-mobile"
 function ShDrower({
     title,
     description,
-    ActionBtnText,
+    actionBtnText,
     children,
     open,
     onOpenChange,
+    onSubmit,
+    isSubmitting = false,
 }) {
     const isMobile = useIsMobile()
 
@@ -49,13 +49,21 @@ function ShDrower({
                 </div>
 
                 <DrawerFooter className="shrink-0 pt-1.5">
-                    <Button type="button">
-                        {ActionBtnText || "ثبت"}
+                    <Button
+                        type="button"
+                        onClick={onSubmit}
+                        disabled={isSubmitting}
+                    >
+                        {isSubmitting ? "در حال ثبت..." : actionBtnText || "ثبت"}
                     </Button>
 
                     <DrawerClose
                         render={
-                            <Button type="button" variant="outline">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                disabled={isSubmitting}
+                            >
                                 انصراف
                             </Button>
                         }

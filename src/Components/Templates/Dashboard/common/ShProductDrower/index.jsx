@@ -1,11 +1,9 @@
-
-
 import { useEffect, useState } from "react"
 
-import useCategories from "../../../../../Hooks/useCategories"
-import useProductForm from "../../../../../Hooks/useProductForm"
+import useCategories from "@/Hooks/useCategories"
+import useProductForm from "@/Hooks/useProductForm"
 
-import createProduct from "../../../../../Services/Product.service"
+import createProduct from "@/Services/Product.service"
 
 import { toast } from "sonner"
 
@@ -16,11 +14,11 @@ import SellerFields from "./SellerField"
 import ImageUploadField from "./ImageUploadField"
 import ShDrower from "../Drawer/ShDrower"
 
-import { Label } from "@/Components/Ui/shadcn/label";
+import { Label } from "@/Components/Ui/shadcn/label"
 import { Textarea } from "@/Components/Ui/shadcn/textarea"
 
 
-const ShProductDrawer = ({ open, onOpenChange }) => {
+const ShProductDrawer = ({ open, onOpenChange, onSuccess }) => {
 
     const { categories, isLoading: isCategoryLoading } = useCategories()
 
@@ -74,6 +72,18 @@ const ShProductDrawer = ({ open, onOpenChange }) => {
             return
         }
 
+        const hasValidSeller = form.sellers.some(
+            (seller) => seller.id && Number(seller.price) > 0 && Number(seller.stock) >= 1
+        )
+
+        if (!hasValidSeller) {
+            const message = "حداقل یک فروشنده با قیمت و موجودی بیشتر از صفر لازم است"
+
+            setError(message)
+            toast.error(message)
+            return
+        }
+
         setIsSubmitting(true)
         setError(null)
 
@@ -83,7 +93,7 @@ const ShProductDrawer = ({ open, onOpenChange }) => {
             resetForm()
 
             toast.success("محصول با موفقیت ایجاد شد")
-
+            onSuccess?.()
             onOpenChange(false)
 
         } catch (err) {
@@ -111,7 +121,7 @@ const ShProductDrawer = ({ open, onOpenChange }) => {
             <div className="space-y-4">
 
                 {error && (
-                    <p className="text-sm text-red-500">
+                    <p className="text-sm text-destructive">
                         {error}
                     </p>
                 )}

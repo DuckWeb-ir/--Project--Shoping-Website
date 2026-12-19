@@ -172,7 +172,13 @@ const ModeratorProductsTable = () => {
 
 
             {isDrawerShow && <ProductDrawer isOpen={isDrawerShow} onToggle={toggleDrawer} />}
-            <ShProductDrawer open={shisDrawerShow} onOpenChange={setshIsDrawerShow} />
+
+            <ShProductDrawer
+                open={shisDrawerShow}
+                onOpenChange={setshIsDrawerShow}
+                onSuccess={reFetch}
+            />
+
         </div>
     );
 };

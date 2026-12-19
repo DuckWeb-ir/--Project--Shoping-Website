@@ -85,14 +85,14 @@ const ProductDrawer = ({ isOpen, onToggle }) => {
                     value={form.name}
                     onChange={(e) => setField("name", e.target.value)}
                 />
-                {/* 
+
                 <ProductDrawerInput
                     label="لینک"
                     placeholder="iphone-17-promax"
                     type="text"
                     value={form.slug}
                     onChange={(e) => setField("slug", e.target.value)}
-                /> */}
+                />
 
 
 
