@@ -21,6 +21,44 @@ const createInitialForm = () => ({
     customFields: [{ ...emptyPair }],
 });
 
+
+
+const objectToPairs = (data) => {
+    if (!data) return [{ ...emptyPair }];
+
+    const pairs = Array.isArray(data)
+        ? data.map(({ key, value }) => ({
+            key: String(key ?? ""),
+            value: String(value ?? ""),
+        }))
+        : Object.entries(data).map(([key, value]) => ({
+            key,
+            value: String(value ?? ""),
+        }));
+
+    // فرم همیشه باید حداقل یک ردیف داشته باشد
+    return pairs.length ? pairs : [{ ...emptyPair }];
+};
+
+const sellersToForm = (sellers) => {
+    if (!sellers?.length) return [{ ...emptySeller }];
+
+    return sellers.map((item) => {
+        // اگر بک‌اند بعداً populate کند، item.seller آبجکت خواهد بود
+        const id = item.seller?._id ?? item.seller;
+        const name = item.seller?.name;
+
+        return {
+            id,
+            info: {
+                value: id,
+                label: name ?? `فروشنده ...${String(id).slice(-5)}`,
+            },
+            price: String(item.price ?? ""),
+            stock: String(item.stock ?? 1),
+        };
+    });
+};
 const useProductForm = () => {
     const [form, setForm] = useState(createInitialForm);
 
@@ -32,6 +70,7 @@ const useProductForm = () => {
 
     const handleCategoryChange = (category) => {
         setSelectedCategory(category);
+        console.log("selectedCategory:", selectedCategory)
     };
 
     const addSeller = () => {
@@ -124,6 +163,20 @@ const useProductForm = () => {
         return formData;
     };
 
+    const populateForm = useCallback((product) => {
+        setForm({
+            ...createInitialForm(),
+            name: product.name ?? "",
+            slug: product.slug ?? "",
+            sellers: sellersToForm(product.sellers),
+            description: product.description ?? "",
+            filterValues: objectToPairs(product.filterValues),
+            customFields: objectToPairs(product.customFields),
+        });
+
+        setSelectedCategory(product.subCategory ?? null);
+    }, []);
+
     const resetForm = useCallback(() => {
         setForm(createInitialForm());
         setSelectedCategory(null);
@@ -142,6 +195,7 @@ const useProductForm = () => {
         updatePair,
         setImages,
         buildFormData,
+        populateForm,
         resetForm,
     };
 };

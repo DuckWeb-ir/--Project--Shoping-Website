@@ -18,7 +18,9 @@ import { Label } from "@/Components/Ui/shadcn/label"
 import { Textarea } from "@/Components/Ui/shadcn/textarea"
 
 
-const ShProductDrawer = ({ open, onOpenChange, onSuccess }) => {
+const ShProductDrawer = ({ open, onOpenChange, onSuccess, product = null }) => {
+
+    const isEdit = !!product
 
     const { categories, isLoading: isCategoryLoading } = useCategories()
 
@@ -38,15 +40,21 @@ const ShProductDrawer = ({ open, onOpenChange, onSuccess }) => {
         updatePair,
         setImages,
         buildFormData,
+        populateForm,
         resetForm,
     } = useProductForm()
 
     useEffect(() => {
-        if (!open) {
+        if (!open) return
+
+        setError(null)
+
+        if (product) {
+            populateForm(product)
+        } else {
             resetForm()
-            setError(null)
         }
-    }, [open, resetForm])
+    }, [open, product, populateForm, resetForm])
 
     const handleSubmit = async () => {
 
@@ -112,9 +120,9 @@ const ShProductDrawer = ({ open, onOpenChange, onSuccess }) => {
         <ShDrower
             open={open}
             onOpenChange={onOpenChange}
-            title="ایجاد محصول"
-            description="اطلاعات محصول جدید را وارد کنید."
-            actionBtnText="ایجاد محصول"
+            title={isEdit ? "ویرایش محصول" : "ایجاد محصول"}
+            description={isEdit ? `ویرایش «${product.name}»` : "اطلاعات محصول جدید را وارد کنید."}
+            actionBtnText={isEdit ? "ذخیره تغییرات" : "ایجاد محصول"}
             onSubmit={handleSubmit}
             isSubmitting={isSubmitting}
         >
@@ -183,7 +191,9 @@ const ShProductDrawer = ({ open, onOpenChange, onSuccess }) => {
                         </p>
                     ) : (
                         <CascadeCategories
+                            key={product?._id ?? "new"}
                             categories={categories}
+                            initialValue={product?.subCategory ?? null}
                             onChange={handleCategoryChange}
                         />
                     )}

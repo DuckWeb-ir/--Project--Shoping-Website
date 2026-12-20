@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProductDrawer from "../../../common/ProductDrawer";
 import useProduct from "../../../../../../Hooks/useProduct";
 import { formatPrice, getDisplayPrice } from "../../../../../../lib/helper/price";
@@ -23,10 +23,9 @@ import ShDrower from "../../../common/Drawer/ShDrower";
 import ShProductDrawer from "../../../common/ShProductDrower";
 
 const ModeratorProductsTable = () => {
-    const [isDrawerShow, setIsDrawerShow] = useState(false);
-    const [shisDrawerShow, setshIsDrawerShow] = useState(false);
-    const toggleDrawer = () => setIsDrawerShow((prev) => !prev);
-    const shtoggleDrawer = () => setshIsDrawerShow((prev) => !prev);
+    // const [isDrawerShow, setIsDrawerShow] = useState(false);
+    // const [shisDrawerShow, setshIsDrawerShow] = useState(false);
+    // const toggleDrawer = () => setIsDrawerShow((prev) => !prev);
 
     const { products, pagination, page, setPage, paginationLimit, setPaginationLimit, isLoading, error, reFetch } = useProduct();
 
@@ -36,6 +35,13 @@ const ModeratorProductsTable = () => {
         successMessage: "محصول با موفقیت حذف شد",
         errorMessage: "خطا در حذف محصول  ",
     });
+
+
+    const [drawer, setDrawer] = useState({ open: false, product: null });
+
+    const openCreate = () => setDrawer({ open: true, product: null });
+    const openEdit = (product) => setDrawer({ open: true, product });
+    const handleDrawerChange = (open) => setDrawer((prev) => ({ ...prev, open }));
 
 
     return (
@@ -57,21 +63,21 @@ const ModeratorProductsTable = () => {
                         className="w-full sm:w-64"
                     />
 
-                    <Button
+                    {/* <Button
                         type="button"
                         onClick={toggleDrawer}
 
                     >
                         <Plus aria-hidden="true" />
                         ایجاد محصول
-                    </Button>
+                    </Button> */}
                     <Button
                         type="button"
-                        onClick={shtoggleDrawer}
+                        onClick={openCreate}
 
                     >
                         <Plus aria-hidden="true" />
-                        ایجاد ل
+                        ایجاد محصول جدید
                     </Button>
                 </div>
             </div>
@@ -120,7 +126,7 @@ const ModeratorProductsTable = () => {
                                             title="ویرایش"
                                             aria-label="ویرایش محصول"
                                             type="button"
-                                        >
+                                            onClick={() => { console.log(JSON.stringify(product, null, 2)); openEdit(product) }}                                        >
                                             <Pencil />
                                         </Button>
                                         <Button
@@ -171,13 +177,16 @@ const ModeratorProductsTable = () => {
             />
 
 
-            {isDrawerShow && <ProductDrawer isOpen={isDrawerShow} onToggle={toggleDrawer} />}
+            {/* {isDrawerShow && <ProductDrawer isOpen={isDrawerShow} onToggle={toggleDrawer} />} */}
 
             <ShProductDrawer
-                open={shisDrawerShow}
-                onOpenChange={setshIsDrawerShow}
+                open={drawer.open}
+                onOpenChange={handleDrawerChange}
                 onSuccess={reFetch}
+                product={drawer.product}
+
             />
+
 
         </div>
     );

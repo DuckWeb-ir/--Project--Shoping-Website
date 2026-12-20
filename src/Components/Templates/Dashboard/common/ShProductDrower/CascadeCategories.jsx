@@ -10,8 +10,21 @@ import {
 
 const EMPTY = [];
 
-const CascadeCategories = ({ categories = EMPTY, onChange }) => {
-    const [path, setPath] = useState(EMPTY);
+const findCategoryPath = (nodes, targetId, trail = []) => {
+    for (const node of nodes) {
+        const current = [...trail, node];
+
+        if (node._id === targetId) return current;
+
+        const found = findCategoryPath(node.subCategories ?? EMPTY, targetId, current);
+        if (found.length) return found;
+    }
+    return EMPTY;
+};
+const CascadeCategories = ({ categories = EMPTY, onChange, initialValue = null }) => {
+    const [path, setPath] = useState(() =>
+        initialValue ? findCategoryPath(categories, initialValue) : EMPTY
+    );
 
     const levels = [categories, ...path.map((cat) => cat.subCategories ?? EMPTY)];
 
